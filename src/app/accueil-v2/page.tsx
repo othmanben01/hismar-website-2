@@ -149,7 +149,7 @@ export default async function AccueilV2() {
             <p className={styles.eyebrow}>RÉALISATIONS</p>
             <h2 className={styles.h2}>Découvrez nos derniers projets</h2>
           </div>
-          <RealisationsGallery initialProjects={projets} initialCategories={categories} />
+          <RealisationsGallery initialProjects={projets} initialCategories={categories} imageFit="contain" />
         </section>
       )}
 

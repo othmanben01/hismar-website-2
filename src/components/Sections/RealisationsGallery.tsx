@@ -9,11 +9,14 @@ import styles from "@/app/page.module.css";
 interface RealisationsGalleryProps {
   initialProjects: Project[];
   initialCategories: Category[];
+  /** "contain" : photo entière, sans zoom ni découpe (utilisé sur /accueil-v2) */
+  imageFit?: "cover" | "contain";
 }
 
 export const RealisationsGallery: React.FC<RealisationsGalleryProps> = ({
   initialProjects,
   initialCategories,
+  imageFit = "cover",
 }) => {
   const {
     activeCategory,
@@ -89,7 +92,7 @@ export const RealisationsGallery: React.FC<RealisationsGalleryProps> = ({
                   width: "100%",
                   height: "320px",
                   cursor: project.video ? "pointer" : "default",
-                  backgroundColor: "var(--night)",
+                  backgroundColor: imageFit === "contain" ? "#f9f8f6" : "var(--night)",
                   overflow: "hidden",
                 }}
                 onClick={() => project.video && handlePlayVideo(project.id)}
@@ -104,7 +107,7 @@ export const RealisationsGallery: React.FC<RealisationsGalleryProps> = ({
                         alt={project.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        style={{ objectFit: "cover", opacity: 0.9, transition: "opacity 0.3s" }}
+                        style={{ objectFit: imageFit, opacity: 0.9, transition: "opacity 0.3s" }}
                         onMouseOver={(e) => (e.currentTarget.style.opacity = "1")}
                         onMouseOut={(e) => (e.currentTarget.style.opacity = "0.9")}
                       />

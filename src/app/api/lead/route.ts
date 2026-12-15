@@ -160,3 +160,31 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ ok: true });
 }
+
+// Diagnostic : GET /api/lead → indique si Gmail est configuré et si la connexion marche.
+// N'envoie aucun e-mail et ne montre aucun secret.
+export async function GET() {
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+  const result: Record<string, unknown> = {
+    gmail_user_set: Boolean(user),
+    gmail_app_password_set: Boolean(pass),
+    destinataire: process.env.LEAD_EMAIL_TO || "othmanben.vp@gmail.com",
+  };
+  if (user && pass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host: process.env.SMTP_HOST || "smtp.gmail.com",
+        port: Number(process.env.SMTP_PORT || 465),
+        secure: (process.env.SMTP_PORT || "465") === "465",
+        auth: { user, pass },
+      });
+      await transporter.verify();
+      result.gmail_connexion = "ok";
+    } catch (err) {
+      const code = (err as { code?: string; responseCode?: number })?.code;
+      result.gmail_connexion = `échec${code ? ` (${code})` : ""}`;
+    }
+  }
+  return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
+}
