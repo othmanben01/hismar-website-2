@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import localFont from "next/font/local";
-import { getRealizationsData } from "@/lib/api";
+import { getRealizationsData, getCategoriesData } from "@/lib/api";
+import { RealisationsGallery } from "@/components/Sections/RealisationsGallery";
 import { LeadForm } from "./LeadForm";
 import { MobileMenu } from "./MobileMenu";
 import styles from "./accueil-v2.module.css";
@@ -44,18 +45,15 @@ const PRODUITS = [
   { titre: "Cuisines", texte: "Îlots et façades bois, pensés au millimètre.", img: "/uploads/cu-hero.jpg" },
 ];
 
-type Projet = { id: string; title?: string; image?: string; thumbnail?: string; position?: number };
 
 export default async function AccueilV2() {
-  const all: Projet[] = await getRealizationsData();
-  const projets = (Array.isArray(all) ? all : [])
-    .filter((p) => p.image || p.thumbnail)
-    .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
-    .slice(0, 6);
+  // Même source et même galerie que la page d'accueil actuelle
+  const [projets, categories] = await Promise.all([getRealizationsData(), getCategoriesData()]);
+  const hasProjets = Array.isArray(projets) && projets.length > 0;
 
   const menu = [
     { href: "#produits", label: "Produits" },
-    ...(projets.length > 0 ? [{ href: "#realisations", label: "Réalisations" }] : []),
+    ...(hasProjets ? [{ href: "#realisations", label: "Réalisations" }] : []),
     { href: "#devis", label: "Devis gratuit" },
   ];
 
@@ -144,26 +142,14 @@ export default async function AccueilV2() {
         </div>
       </section>
 
-      {/* REALISATIONS */}
-      {projets.length > 0 && (
-        <section id="realisations">
-          <div className={`${styles.wrap} ${styles.block}`}>
+      {/* REALISATIONS — même galerie que l'accueil actuel */}
+      {hasProjets && (
+        <section id="realisations" className={styles.realisations}>
+          <div className={styles.wrap}>
             <p className={styles.eyebrow}>RÉALISATIONS</p>
-            <h2 className={styles.h2}>Quelques villas récentes</h2>
-            <div className={styles.grid3}>
-              {projets.map((p) => (
-                <div key={p.id} className={styles.galleryImg}>
-                  <Image
-                    src={(p.image || p.thumbnail) as string}
-                    alt={p.title || "Réalisation Hismar"}
-                    fill
-                    sizes="(max-width: 600px) 100vw, 380px"
-                    className={styles.cover}
-                  />
-                </div>
-              ))}
-            </div>
+            <h2 className={styles.h2}>Découvrez nos derniers projets</h2>
           </div>
+          <RealisationsGallery initialProjects={projets} initialCategories={categories} />
         </section>
       )}
 

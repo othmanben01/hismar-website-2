@@ -99,6 +99,9 @@
 .stat { display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--gold); padding-top: 24px; }
 .statNum { font-family: var(--serif); font-size: 52px; line-height: 1; color: var(--brown); }
 
+.realisations { padding-top: 88px; padding-bottom: 72px; }
+.realisations .h2 { margin-bottom: 0 !important; }
+.realisations .wrap { padding-left: 60px; padding-right: 60px; } /* aligné sur la galerie */
 .galleryImg { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--cream); }
 
 .step { display: flex; gap: 16px; align-items: flex-start; }
@@ -143,6 +146,10 @@
 .footerInner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding-top: 48px; padding-bottom: 48px; }
 .tagline { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--night); margin-top: 8px !important; }
 .footerLinks { display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6; }
+
+@media (max-width: 767px) {
+  .realisations .wrap { padding-left: 20px; padding-right: 20px; }
+}
 
 /* Mobile */
 @media (max-width: 700px) {
