@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 
-// Reçoit le formulaire de /accueil-v2 et le transmet au webhook n8n.
-// L'URL du webhook reste côté serveur (variable d'environnement N8N_WEBHOOK_URL).
+// Reçoit le formulaire de /accueil-v2 et l'envoie par e-mail via Gmail (nodemailer).
+// Variables d'environnement (côté serveur uniquement) :
+//   GMAIL_USER          adresse Gmail qui envoie (ex. hismar.menuiserie.1968@gmail.com)
+//   GMAIL_APP_PASSWORD  mot de passe d'application Google (16 caractères)
+//   LEAD_EMAIL_TO       destinataire (par défaut othmanben.vp@gmail.com)
 
 const LISTS = {
   construction_state: ["Nouvelle construction", "Rénovation"],
@@ -34,9 +38,11 @@ function frenchDate(d: Date): string {
 }
 
 export async function POST(req: NextRequest) {
-  const webhook = process.env.N8N_WEBHOOK_URL;
-  if (!webhook) {
-    console.error("N8N_WEBHOOK_URL manquant");
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+  const to = process.env.LEAD_EMAIL_TO || "othmanben.vp@gmail.com";
+  if (!user || !pass) {
+    console.error("GMAIL_USER ou GMAIL_APP_PASSWORD manquant");
     return NextResponse.json({ ok: false, error: "config" }, { status: 500 });
   }
 
@@ -84,20 +90,41 @@ export async function POST(req: NextRequest) {
     date_added: frenchDate(new Date()),
   };
 
+  // Lien WhatsApp direct vers le client (06… → 2126…)
+  const waNumber = digits.startsWith("0") ? "212" + digits.slice(1) : digits;
+  const lines = [
+    `Nom : ${full_name}`,
+    `Téléphone : ${phone_number}`,
+    `WhatsApp client : https://wa.me/${waNumber}`,
+    "",
+    `Chantier : ${construction_state}`,
+    `Type de bien : ${construction_type}`,
+    `Besoin : ${products.length ? products.join(", ") : "-"}`,
+    `Ville : ${city}`,
+    `Surface : ${surface || "-"}`,
+    `Démarrage : ${start_delay || "-"}`,
+    "",
+    `Score : ${lead_score}/4`,
+    `Source : ${lead.source}`,
+    `Date : ${lead.date_added}`,
+  ];
+
   try {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(lead),
-      cache: "no-store",
+    const transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
+      port: Number(process.env.SMTP_PORT || 465),
+      secure: (process.env.SMTP_PORT || "465") === "465",
+      auth: { user, pass },
     });
-    if (!res.ok) {
-      console.error(`Webhook n8n: ${res.status}`);
-      return NextResponse.json({ ok: false, error: "webhook" }, { status: 502 });
-    }
+    await transporter.sendMail({
+      from: `"Site Hismar" <${user}>`,
+      to,
+      subject: `Lead ${lead_score}/4 · ${construction_type} · ${construction_state} · ${full_name}`,
+      text: lines.join("\n"),
+    });
   } catch (err) {
-    console.error("Webhook n8n injoignable:", err);
-    return NextResponse.json({ ok: false, error: "webhook" }, { status: 502 });
+    console.error("Envoi e-mail impossible:", err);
+    return NextResponse.json({ ok: false, error: "mail" }, { status: 502 });
   }
 
   return NextResponse.json({ ok: true });

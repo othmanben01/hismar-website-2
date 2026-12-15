@@ -84,7 +84,7 @@ export function LeadForm() {
     }
     setError("");
 
-    // 1. Copie de la demande vers n8n (si configuré) — n'empêche jamais WhatsApp
+    // 1. Envoi de la demande par e-mail (en arrière-plan) — n'empêche jamais WhatsApp
     fetch("/api/lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
