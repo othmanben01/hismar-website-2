@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-// Reçoit le formulaire de /accueil-v2 et l'envoie par e-mail via Gmail (nodemailer).
+// Reçoit le formulaire de /accueil-v2 : e-mail via Gmail (nodemailer) + lead dans le CRM.
 // Variables d'environnement (côté serveur uniquement) :
 //   GMAIL_USER          adresse Gmail qui envoie (ex. hismar.menuiserie.1968@gmail.com)
 //   GMAIL_APP_PASSWORD  mot de passe d'application Google (16 caractères)
@@ -41,10 +41,6 @@ export async function POST(req: NextRequest) {
   const user = process.env.GMAIL_USER;
   const pass = process.env.GMAIL_APP_PASSWORD;
   const to = process.env.LEAD_EMAIL_TO || "othmanben.vp@gmail.com";
-  if (!user || !pass) {
-    console.error("GMAIL_USER ou GMAIL_APP_PASSWORD manquant");
-    return NextResponse.json({ ok: false, error: "config" }, { status: 500 });
-  }
 
   let body: Record<string, unknown>;
   try {
@@ -109,7 +105,9 @@ export async function POST(req: NextRequest) {
     `Date : ${lead.date_added}`,
   ];
 
-  try {
+  // 1. E-mail via Gmail (comme l'ancien site hismar-menuiserie-v3)
+  const sendMail = async () => {
+    if (!user || !pass) throw new Error("GMAIL_USER ou GMAIL_APP_PASSWORD manquant");
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || "smtp.gmail.com",
       port: Number(process.env.SMTP_PORT || 465),
@@ -122,9 +120,42 @@ export async function POST(req: NextRequest) {
       subject: `Lead ${lead_score}/4 · ${construction_type} · ${construction_state} · ${full_name}`,
       text: lines.join("\n"),
     });
-  } catch (err) {
-    console.error("Envoi e-mail impossible:", err);
-    return NextResponse.json({ ok: false, error: "mail" }, { status: 502 });
+  };
+
+  // 2. CRM (même appel que l'ancien site)
+  const sendCrm = async () => {
+    const [first_name, ...rest] = full_name.split(/\s+/);
+    const res = await fetch("https://manager-crm-ivory.vercel.app/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      cache: "no-store",
+      body: JSON.stringify({
+        first_name,
+        last_name: rest.join(" "),
+        phone: phone_number,
+        source: "google_ads",
+        business_name: "",
+        created_time: new Date().toISOString(),
+        construction_state,
+        construction_type,
+        meta_message: [
+          `Besoin : ${products.length ? products.join(", ") : "-"}`,
+          `Ville : ${city}`,
+          `Surface : ${surface || "-"}`,
+          `Démarrage : ${start_delay || "-"}`,
+          `Score : ${lead_score}/4`,
+          `Page : ${lead.source}`,
+        ].join(" | "),
+      }),
+    });
+    if (!res.ok) throw new Error(`CRM ${res.status}`);
+  };
+
+  const [mail, crm] = await Promise.allSettled([sendMail(), sendCrm()]);
+  if (mail.status === "rejected") console.error("Envoi e-mail impossible:", mail.reason);
+  if (crm.status === "rejected") console.error("Envoi CRM impossible:", crm.reason);
+  if (mail.status === "rejected" && crm.status === "rejected") {
+    return NextResponse.json({ ok: false, error: "send" }, { status: 502 });
   }
 
   return NextResponse.json({ ok: true });
