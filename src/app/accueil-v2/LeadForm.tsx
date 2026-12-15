@@ -13,7 +13,7 @@ const VILLES = ["Casablanca", "Dar Bouazza", "Bouskoura", "Mohammedia", "Bouznik
 const SURFACES = ["Moins de 300 m²", "300 à 600 m²", "Plus de 600 m²"];
 const DELAIS = ["Moins de 3 mois", "3 à 6 mois", "Plus tard"];
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sent";
 
 function Chips({
   options,
@@ -72,7 +72,7 @@ export function LeadForm() {
   const toggleProduit = (p: string) =>
     setProduits((prev) => (prev.includes(p) ? prev.filter((x) => x !== p) : [...prev, p]));
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!chantier || !bien) {
       setError("Merci de choisir le type de chantier et le type de bien.");
@@ -83,54 +83,52 @@ export function LeadForm() {
       return;
     }
     setError("");
-    setStatus("sending");
 
-    try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          full_name: nom,
-          phone_number: tel,
-          construction_state: chantier,
-          construction_type: bien,
-          products: produits,
-          city: ville,
-          surface,
-          start_delay: delai ?? "",
-        }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      // La conversion n'est comptée que si la demande est bien reçue
-      trackConversion("form_submit", "Lead");
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    }
+    // 1. Copie de la demande vers n8n (si configuré) — n'empêche jamais WhatsApp
+    fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        full_name: nom,
+        phone_number: tel,
+        construction_state: chantier,
+        construction_type: bien,
+        products: produits,
+        city: ville,
+        surface,
+        start_delay: delai ?? "",
+      }),
+    }).catch(() => {});
+
+    // 2. Comme sur l'accueil actuel : conversion + ouverture de WhatsApp avec le message prérempli
+    trackConversion("form_submit", "Lead");
+    window.open(whatsappLink(), "_blank");
+    setStatus("sent");
   };
 
   if (status === "sent") {
     return (
       <div className={styles.formCard} role="status">
-        <h3 className={styles.formTitle}>Merci, votre demande est bien reçue.</h3>
+        <h3 className={styles.formTitle}>Dernière étape : envoyez le message.</h3>
         <p className={styles.text}>
-          Nous vous recontactons sous 48 h. Pour aller plus vite, envoyez-nous aussi votre demande sur WhatsApp.
+          Votre demande est prête dans WhatsApp. Appuyez sur « Envoyer » pour nous la transmettre. WhatsApp ne
+          s&apos;est pas ouvert ? Utilisez le bouton ci-dessous.
         </p>
         <a
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.btnPrimary}
-          onClick={() => trackConversion("contact_whatsapp")}
         >
-          Continuer sur WhatsApp
+          Ouvrir WhatsApp
         </a>
       </div>
     );
   }
 
   return (
-    <form className={styles.formCard} onSubmit={handleSubmit} noValidate={false}>
+    <form className={styles.formCard} onSubmit={handleSubmit} >
       <div className={styles.row2}>
         <label className={styles.label}>
           Nom complet *
@@ -214,18 +212,8 @@ export function LeadForm() {
           {error}
         </p>
       )}
-      {status === "error" && (
-        <p role="alert" className={styles.error}>
-          L&apos;envoi n&apos;a pas fonctionné.{" "}
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-            Envoyez-nous votre demande sur WhatsApp
-          </a>
-          .
-        </p>
-      )}
-
-      <button type="submit" className={styles.btnPrimary} disabled={status === "sending"}>
-        {status === "sending" ? "Envoi en cours…" : "Recevoir mon devis gratuit"}
+      <button type="submit" className={styles.btnPrimary}>
+        Envoyer ma demande via WhatsApp
       </button>
       <p className={styles.small}>* obligatoire · Vos informations restent confidentielles.</p>
     </form>
