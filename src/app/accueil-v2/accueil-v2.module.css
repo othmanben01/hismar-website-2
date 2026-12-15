@@ -160,4 +160,15 @@
   .formCard { padding: 22px; }
   .actions a { flex: 1 1 100%; }
   .devisImg { display: none; }
+
+  /* Produits en carrousel horizontal sur mobile */
+  .carousel {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -24px; padding: 0 24px 8px; scroll-padding: 0 24px;
+    scrollbar-width: none;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel > * { flex: 0 0 72%; scroll-snap-align: start; }
+  .carousel .cardImg { aspect-ratio: 4 / 4.6; }
+  .carousel .h3 { font-size: 22px; }
 }

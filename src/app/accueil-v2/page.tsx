@@ -88,7 +88,7 @@ export default async function AccueilV2() {
             </p>
             <div className={styles.actions}>
               <a href="#devis" className={styles.btnPrimary}>Demander un devis gratuit</a>
-              <a href={WHATSAPP} className={styles.btnOutline}>Écrire sur WhatsApp</a>
+              <a href={hasProjets ? "#realisations" : "#produits"} className={styles.btnOutline}>Découvrez nos réalisations</a>
             </div>
             <p className={styles.small}>Plans 2D &amp; 3D offerts · Réponse sous 48 h</p>
           </div>
@@ -110,7 +110,7 @@ export default async function AccueilV2() {
         <div className={`${styles.wrap} ${styles.block}`}>
           <p className={styles.eyebrow}>NOS PRODUITS</p>
           <h2 className={styles.h2}>Tout le bois de votre villa, d&apos;un seul atelier.</h2>
-          <div className={styles.grid4}>
+          <div className={`${styles.grid4} ${styles.carousel}`}>
             {PRODUITS.map((p) => (
               <a key={p.titre} href="#devis" className={styles.card}>
                 <div className={styles.cardImg}>
