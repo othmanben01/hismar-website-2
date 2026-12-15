@@ -3,6 +3,7 @@ import Image from "next/image";
 import localFont from "next/font/local";
 import { getRealizationsData } from "@/lib/api";
 import { LeadForm } from "./LeadForm";
+import { MobileMenu } from "./MobileMenu";
 import styles from "./accueil-v2.module.css";
 
 // Polices de la charte, hébergées dans le projet (licence SIL OFL 1.1)
@@ -52,6 +53,12 @@ export default async function AccueilV2() {
     .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
     .slice(0, 6);
 
+  const menu = [
+    { href: "#produits", label: "Produits" },
+    ...(projets.length > 0 ? [{ href: "#realisations", label: "Réalisations" }] : []),
+    { href: "#devis", label: "Devis gratuit" },
+  ];
+
   return (
     <div className={`${garamond.variable} ${lato.variable} ${styles.page}`}>
       {/* NAV */}
@@ -62,11 +69,12 @@ export default async function AccueilV2() {
             <span className={styles.logoYear}>DEPUIS 1968</span>
           </a>
           <nav className={styles.menu}>
-            <a href="#produits">Produits</a>
-            <a href="#realisations">Réalisations</a>
-            <a href="#devis">Contact</a>
+            {menu.map((m) => (
+              <a key={m.href} href={m.href}>{m.label}</a>
+            ))}
           </nav>
-          <a href={WHATSAPP} className={styles.btnSmall}>WhatsApp</a>
+          <a href={WHATSAPP} className={`${styles.btnSmall} ${styles.desktopOnly}`}>WhatsApp</a>
+          <MobileMenu items={menu} whatsapp={WHATSAPP} />
         </div>
       </header>
 

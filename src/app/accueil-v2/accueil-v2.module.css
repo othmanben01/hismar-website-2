@@ -63,6 +63,23 @@
 .page .menu a { color: var(--night); text-decoration: none; font-size: 15px; }
 .page .menu a:hover { color: var(--brown); }
 
+/* Menu mobile */
+.mobileMenu { display: none; }
+.burger {
+  width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--white); color: var(--night); cursor: pointer;
+}
+.mobilePanel {
+  position: absolute; left: 0; right: 0; top: 100%;
+  background: var(--white); border-bottom: 1px solid var(--border);
+  box-shadow: 0 12px 24px rgba(112, 75, 48, .10);
+  display: flex; flex-direction: column; padding: 8px 24px 20px;
+}
+.page .mobilePanel a:not(.btnPrimary) {
+  color: var(--night); text-decoration: none; font-size: 18px; padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.mobilePanel .btnPrimary { margin-top: 16px; }
+
 /* Hero */
 .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 72px; padding-bottom: 72px; }
 .heroText { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
@@ -129,7 +146,8 @@
 
 /* Mobile */
 @media (max-width: 700px) {
-  .menu { display: none; }
+  .menu, .desktopOnly { display: none !important; }
+  .mobileMenu { display: block; }
   .hero { padding-top: 40px; padding-bottom: 48px; gap: 32px; }
   .block, .devis { padding-top: 64px; padding-bottom: 64px; }
   .formCard { padding: 22px; }
