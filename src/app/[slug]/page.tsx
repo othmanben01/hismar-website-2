@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-type Projet = { id: string; title?: string; category?: string; image?: string; thumbnail?: string; position?: number };
+type Projet = { id: string; title?: string; description?: string; category?: string; image?: string; thumbnail?: string; position?: number };
 const norm = (t = "") => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 async function projetsPour(page: SeoPage): Promise<Projet[]> {
@@ -45,7 +45,7 @@ async function projetsPour(page: SeoPage): Promise<Projet[]> {
     .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
   if (page.galleryKeywords.length === 0) return list.slice(0, 6);
   const keys = page.galleryKeywords.map(norm);
-  return list.filter((p) => keys.some((k) => norm(`${p.title} ${p.category}`).includes(k))).slice(0, 6);
+  return list.filter((p) => keys.some((k) => norm(`${p.title} ${p.description} ${p.category}`).includes(k))).slice(0, 6);
 }
 
 export default async function SeoPageView({ params }: { params: Promise<{ slug: string }> }) {
