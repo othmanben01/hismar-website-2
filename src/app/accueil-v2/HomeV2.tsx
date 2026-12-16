@@ -44,6 +44,15 @@ const LOCAL_BUSINESS = {
     addressCountry: "MA",
   },
   areaServed: ["Casablanca", "Dar Bouazza", "Bouskoura", "Mohammedia", "Bouznika", "Rabat", "Maroc"],
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "18:00",
+    },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "13:00" },
+  ],
   sameAs: ["https://www.instagram.com/hismarmenuiserie.ma"],
   knowsAbout: ["Menuiserie bois", "Portes sur mesure", "Placards et dressings", "Cuisines sur mesure"],
 };
@@ -229,6 +238,7 @@ export async function HomeV2() {
           </div>
           <div className={styles.footerLinks}>
             <span>48 Rue 10, Bd du Fouarat, Casablanca</span>
+            <span>Lun – Ven : 8h – 18h · Sam : 8h – 13h</span>
             <a href="tel:+212662177069">06 62 17 70 69</a>
             <a href="mailto:hismar.menuiserie.1968@gmail.com">hismar.menuiserie.1968@gmail.com</a>
             <a href="https://www.instagram.com/hismarmenuiserie.ma">@hismarmenuiserie.ma</a>
