@@ -46,7 +46,8 @@ export function HeroMedia({ poster, video }: { poster: string; video?: string })
         fill
         preload
         fetchPriority="high"
-        sizes="(min-width: 960px) 560px, 100vw"
+        quality={60}
+        sizes="(min-width: 960px) 560px, (min-width: 701px) calc(100vw - 48px), calc(100vw - 40px)"
         className={styles.cover}
       />
       {showVideo && video && (

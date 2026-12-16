@@ -106,7 +106,7 @@ export const RealisationsGallery: React.FC<RealisationsGalleryProps> = ({
                         src={project.image}
                         alt={project.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        sizes={imageFit === "contain" ? "(max-width: 768px) 60vw, 300px" : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"}
                         style={{ objectFit: imageFit, opacity: 0.9, transition: "opacity 0.3s" }}
                         onMouseOver={(e) => (e.currentTarget.style.opacity = "1")}
                         onMouseOut={(e) => (e.currentTarget.style.opacity = "0.9")}

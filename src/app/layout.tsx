@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import fs from "fs";
 import path from "path";
 import { Providers } from "@/components/Providers";
@@ -62,7 +61,15 @@ export default function RootLayout({
         )}
       </head>
       <body suppressHydrationWarning>
-        <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+        {/* Google Analytics : gtag() est prêt tout de suite (les événements attendent dans dataLayer),
+            la librairie de 200 Ko ne se télécharge qu'après le chargement de la page. */}
+        <Script id="ga-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${GA_MEASUREMENT_ID}');`}
+        </Script>
+        <Script id="ga-lib" src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="lazyOnload" />
         <Providers initialSlots={initialSlots}>
           {children}
         </Providers>
