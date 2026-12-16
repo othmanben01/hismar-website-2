@@ -4,21 +4,18 @@ import { getRealizationsData, getCategoriesData } from "@/lib/api";
 import { RealisationsGallery } from "@/components/Sections/RealisationsGallery";
 import { LeadForm } from "./LeadForm";
 import { MobileMenu } from "./MobileMenu";
+import { HeroMedia } from "./HeroMedia";
 import styles from "./accueil-v2.module.css";
 
-// Polices de la charte, hébergées dans le projet (licence SIL OFL 1.1)
+// Polices de la charte, hébergées dans le projet (licence SIL OFL 1.1).
+// 3 fichiers seulement (au lieu de 6) pour charger la page plus vite.
 const garamond = localFont({
-  src: [
-    { path: "./fonts/eb-garamond-latin-400-normal.woff2", weight: "400" },
-    { path: "./fonts/eb-garamond-latin-500-normal.woff2", weight: "500" },
-    { path: "./fonts/eb-garamond-latin-600-normal.woff2", weight: "600" },
-  ],
+  src: [{ path: "./fonts/eb-garamond-latin-500-normal.woff2", weight: "500" }],
   variable: "--font-serif",
   display: "swap",
 });
 const lato = localFont({
   src: [
-    { path: "./fonts/lato-latin-300-normal.woff2", weight: "300" },
     { path: "./fonts/lato-latin-400-normal.woff2", weight: "400" },
     { path: "./fonts/lato-latin-700-normal.woff2", weight: "700" },
   ],
@@ -94,28 +91,7 @@ export async function HomeV2() {
             <p className={styles.small}>Plans 2D &amp; 3D offerts · Réponse sous 48 h</p>
           </div>
           <div className={styles.heroImg}>
-            {heroVideo ? (
-              <video
-                className={styles.heroVideo}
-                src={heroVideo}
-                poster={heroPoster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="Vidéo Hismar : menuiserie clé en main"
-              />
-            ) : (
-              <Image
-                src="/uploads/cover-hero.jpg"
-                alt="Intérieur de villa en bois sur mesure Hismar"
-                fill
-                preload
-                sizes="(max-width: 900px) 100vw, 560px"
-                className={styles.cover}
-              />
-            )}
+            <HeroMedia poster={heroPoster} video={heroVideo} />
           </div>
         </div>
       </section>
@@ -125,11 +101,11 @@ export async function HomeV2() {
         <div className={`${styles.wrap} ${styles.block}`}>
           <p className={styles.eyebrow}>NOS PRODUITS</p>
           <h2 className={styles.h2}>Tout le bois de votre villa, d&apos;un seul atelier.</h2>
-          <div className={`${styles.grid4} ${styles.carousel}`}>
+          <div className={styles.grid4}>
             {PRODUITS.map((p) => (
               <a key={p.titre} href="#devis" className={styles.card}>
                 <div className={styles.cardImg}>
-                  <Image src={p.img} alt={p.titre} fill sizes="(max-width: 600px) 100vw, 280px" className={styles.cover} />
+                  <Image src={p.img} alt={p.titre} fill sizes="(min-width: 701px) 280px, 72vw" className={styles.cover} />
                 </div>
                 <h3 className={styles.h3}>{p.titre}</h3>
                 <p className={styles.text}>{p.texte}</p>
@@ -199,7 +175,7 @@ export async function HomeV2() {
             <h2 className={styles.h2}>Parlons de votre villa</h2>
             <p className={styles.lede}>Quelques clics suffisent. Nous vous recontactons sous 48 h.</p>
             <div className={styles.devisImg}>
-              <Image src="/uploads/p2-photo.jpg" alt="Séjour de villa avec habillage bois Hismar" fill sizes="(max-width: 900px) 100vw, 480px" className={styles.cover} />
+              <Image src="/uploads/p2-photo.jpg" alt="Séjour de villa avec habillage bois Hismar" fill sizes="(min-width: 960px) 480px, 100vw" className={styles.cover} />
             </div>
             <p className={styles.text}>
               Vous préférez écrire ?<br />

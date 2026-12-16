@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    formats: ['image/avif', 'image/webp'], // AVIF : images ~20-30 % plus légères
     remotePatterns: [
       {
         protocol: 'https',

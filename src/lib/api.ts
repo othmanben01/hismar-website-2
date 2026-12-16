@@ -1,5 +1,6 @@
-export const API_URL = "https://kangaroo-xuf7.vercel.app/api/videos";
-export const CATEGORIES_API_URL = "https://kangaroo-xuf7.vercel.app/api/categories";
+const KANGAROO_URL = process.env.KANGAROO_URL || "https://kangaroo-xuf7.vercel.app";
+export const API_URL = `${KANGAROO_URL}/api/videos`;
+export const CATEGORIES_API_URL = `${KANGAROO_URL}/api/categories`;
 const API_KEY = process.env.HISMAR_API_KEY || "";
 
 export async function getRealizationsData() {

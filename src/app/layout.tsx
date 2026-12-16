@@ -7,7 +7,8 @@ import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 const GA_MEASUREMENT_ID = "G-DPBNLCDD0V";
-const FB_PIXEL_ID = "1234567890"; // Remplacez par votre ID de Pixel Facebook
+// Pixel Meta : chargé seulement si NEXT_PUBLIC_FB_PIXEL_ID est défini (l'ancien ID était un exemple, 1234567890)
+const FB_PIXEL_ID = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
 
 export const metadata: Metadata = {
   title: "Hismar — Menuiserie Bois Sur Mesure Casablanca",
@@ -43,7 +44,8 @@ export default function RootLayout({
   return (
     <html lang="fr" suppressHydrationWarning>
       <head>
-        <Script id="facebook-pixel" strategy="afterInteractive">
+        {FB_PIXEL_ID && (
+        <Script id="facebook-pixel" strategy="lazyOnload">
           {`
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -57,6 +59,7 @@ export default function RootLayout({
             fbq('track', 'PageView');
           `}
         </Script>
+        )}
       </head>
       <body suppressHydrationWarning>
         <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
