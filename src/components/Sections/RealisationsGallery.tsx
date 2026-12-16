@@ -51,7 +51,7 @@ export const RealisationsGallery: React.FC<RealisationsGalleryProps> = ({
                 border: "none",
                 borderBottom: activeCategory === cat.id ? "1px solid var(--gold)" : "1px solid transparent",
                 padding: "8px 12px",
-                color: activeCategory === cat.id ? "var(--night)" : "var(--ink-light)",
+                color: activeCategory === cat.id ? "var(--night)" : "var(--ink)",
                 fontFamily: "var(--mono)",
                 fontSize: "11px",
                 letterSpacing: ".1em",
@@ -146,7 +146,7 @@ export const RealisationsGallery: React.FC<RealisationsGalleryProps> = ({
                 <p
                   style={{
                     fontSize: "14px",
-                    color: "var(--ink-light)",
+                    color: "var(--ink)",
                     lineHeight: "1.6",
                     margin: "0 0 12px 0",
                     display: "-webkit-box",
@@ -166,7 +166,7 @@ export const RealisationsGallery: React.FC<RealisationsGalleryProps> = ({
                     fontFamily: "var(--mono)",
                     letterSpacing: ".05em",
                     textTransform: "uppercase",
-                    color: "var(--gold)",
+                    color: "#704B30",
                   }}
                 >
                   {project.category}
@@ -175,7 +175,7 @@ export const RealisationsGallery: React.FC<RealisationsGalleryProps> = ({
             </div>
           ))
         ) : (
-          <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "40px 0", color: "var(--ink-light)" }}>
+          <div style={{ gridColumn: "1 / -1", textAlign: "center", padding: "40px 0", color: "var(--ink)" }}>
             Aucun projet trouvé pour le moment.
           </div>
         )}
@@ -189,8 +189,8 @@ export const RealisationsGallery: React.FC<RealisationsGalleryProps> = ({
             style={{
               padding: "12px 32px",
               background: "transparent",
-              border: "1px solid var(--gold)",
-              color: "var(--gold)",
+              border: "1px solid #704B30",
+              color: "#704B30",
               fontFamily: "var(--mono)",
               fontSize: "12px",
               letterSpacing: ".15em",
@@ -199,12 +199,12 @@ export const RealisationsGallery: React.FC<RealisationsGalleryProps> = ({
               transition: "all 0.3s ease",
             }}
             onMouseOver={(e) => {
-              e.currentTarget.style.background = "var(--gold)";
+              e.currentTarget.style.background = "#704B30";
               e.currentTarget.style.color = "var(--cream)";
             }}
             onMouseOut={(e) => {
               e.currentTarget.style.background = "transparent";
-              e.currentTarget.style.color = "var(--gold)";
+              e.currentTarget.style.color = "#704B30";
             }}
           >
             Voir plus

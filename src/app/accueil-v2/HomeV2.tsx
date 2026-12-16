@@ -73,6 +73,7 @@ export async function HomeV2() {
         </div>
       </header>
 
+      <main>
       {/* HERO */}
       <section id="top" className={styles.cream}>
         <span id="accueil" className={styles.anchor} aria-hidden="true" />
@@ -187,6 +188,8 @@ export async function HomeV2() {
           <LeadForm />
         </div>
       </section>
+
+      </main>
 
       {/* FOOTER */}
       <footer className={styles.footer}>
