@@ -1,0 +1,15 @@
+import type { MetadataRoute } from "next";
+
+const SITE = "https://www.hismarmenuiserie.ma";
+
+// Pages indexables (les doublons /accueil-v1 et /accueil-v2 sont exclus)
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+  return [
+    { url: SITE, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE}/portes-entree`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE}/portes-interieures`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE}/placards`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE}/cuisines`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+  ];
+}

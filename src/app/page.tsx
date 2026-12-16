@@ -4,8 +4,17 @@ import { HomeV2 } from "./accueil-v2/HomeV2";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Hismar — Menuiserie clé en main pour villas neuves · Casablanca",
-  description: "Hismar Menuiserie, Casablanca depuis 1968. Menuiserie clé en main pour villas nouvellement construites : portes, placards et cuisines sur mesure. Plans 2D & 3D offerts.",
+  title: "Menuiserie Bois Sur Mesure à Casablanca | Hismar depuis 1968",
+  description: "Menuiserie bois sur mesure à Casablanca depuis 1968 : portes, placards, dressings et cuisines clé en main pour villas neuves. Bois européen E1, plans 3D offerts.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "fr_MA",
+    siteName: "Hismar Menuiserie",
+    title: "Menuiserie Bois Sur Mesure à Casablanca | Hismar depuis 1968",
+    description: "Menuiserie bois sur mesure à Casablanca depuis 1968 : portes, placards, dressings et cuisines clé en main pour villas neuves. Bois européen E1, plans 3D offerts.",
+    images: [{ url: "/uploads/cover-hero.jpg", alt: "Menuiserie bois sur mesure Hismar dans une villa" }],
+  },
 };
 
 export default function Home() {

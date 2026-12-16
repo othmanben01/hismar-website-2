@@ -23,6 +23,31 @@ const lato = localFont({
   display: "swap",
 });
 
+
+// Données « entreprise locale » lues par Google (adresse, téléphone, zone d'intervention)
+const LOCAL_BUSINESS = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "Hismar Menuiserie",
+  description:
+    "Menuiserie bois sur mesure à Casablanca depuis 1968 : portes, placards, dressings et cuisines clé en main pour villas neuves.",
+  url: "https://www.hismarmenuiserie.ma",
+  image: "https://www.hismarmenuiserie.ma/uploads/cover-hero.jpg",
+  telephone: "+212662177069",
+  email: "hismar.menuiserie.1968@gmail.com",
+  foundingDate: "1968",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "48 Rue 10, Bd du Fouarat",
+    addressLocality: "Casablanca",
+    postalCode: "20020",
+    addressCountry: "MA",
+  },
+  areaServed: ["Casablanca", "Dar Bouazza", "Bouskoura", "Mohammedia", "Bouznika", "Rabat", "Maroc"],
+  sameAs: ["https://www.instagram.com/hismarmenuiserie.ma"],
+  knowsAbout: ["Menuiserie bois", "Portes sur mesure", "Placards et dressings", "Cuisines sur mesure"],
+};
+
 const WHATSAPP = "https://wa.me/212662177069";
 
 const PRODUITS = [
@@ -73,16 +98,20 @@ export async function HomeV2() {
         </div>
       </header>
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(LOCAL_BUSINESS) }}
+      />
       <main>
       {/* HERO */}
       <section id="top" className={styles.cream}>
         <span id="accueil" className={styles.anchor} aria-hidden="true" />
         <div className={`${styles.wrap} ${styles.hero}`}>
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>MENUISERIE CLÉ EN MAIN · VILLAS NEUVES</p>
+            <p className={styles.eyebrow}>MENUISERIE BOIS CLÉ EN MAIN · CASABLANCA</p>
             <h1 className={styles.h1}>1968. Le bois élevé au rang d&apos;art.</h1>
             <p className={styles.lede}>
-              Nous réalisons toute la menuiserie de votre villa nouvellement construite : portes, placards et cuisines.
+              Menuiserie bois sur mesure pour votre villa nouvellement construite : nous réalisons portes, placards et cuisines, clé en main.
               Conçus et fabriqués dans notre atelier de Casablanca, posés partout au Maroc.
             </p>
             <div className={styles.actions}>
@@ -101,7 +130,7 @@ export async function HomeV2() {
       <section id="produits">
         <div className={`${styles.wrap} ${styles.block}`}>
           <p className={styles.eyebrow}>NOS PRODUITS</p>
-          <h2 className={styles.h2}>Tout le bois de votre villa, d&apos;un seul atelier.</h2>
+          <h2 className={styles.h2}>Menuiserie bois : tout le bois de votre villa, d&apos;un seul atelier.</h2>
           <div className={styles.grid4}>
             {PRODUITS.map((p) => (
               <a key={p.titre} href="#devis" className={styles.card}>
