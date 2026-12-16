@@ -51,6 +51,15 @@ export default async function AccueilV2() {
   const [projets, categories] = await Promise.all([getRealizationsData(), getCategoriesData()]);
   const hasProjets = Array.isArray(projets) && projets.length > 0;
 
+  // Vidéo du hero : la réalisation « Hismar clé en main » ajoutée dans Kangaroo
+  const norm = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  type Media = { title?: string; videoUrl?: string; video?: string; thumbnail?: string; image?: string };
+  const heroProjet = hasProjets
+    ? (projets as Media[]).find((p) => norm(p.title || "").includes("cle en main") && (p.videoUrl || p.video))
+    : undefined;
+  const heroVideo = heroProjet ? heroProjet.videoUrl || heroProjet.video : undefined;
+  const heroPoster = heroProjet?.thumbnail || heroProjet?.image || "/uploads/cover-hero.jpg";
+
   const menu = [
     { href: "#produits", label: "Produits" },
     ...(hasProjets ? [{ href: "#realisations", label: "Réalisations" }] : []),
@@ -93,14 +102,28 @@ export default async function AccueilV2() {
             <p className={styles.small}>Plans 2D &amp; 3D offerts · Réponse sous 48 h</p>
           </div>
           <div className={styles.heroImg}>
-            <Image
-              src="/uploads/cover-hero.jpg"
-              alt="Intérieur de villa en bois sur mesure Hismar"
-              fill
-              preload
-              sizes="(max-width: 900px) 100vw, 560px"
-              className={styles.cover}
-            />
+            {heroVideo ? (
+              <video
+                className={styles.heroVideo}
+                src={heroVideo}
+                poster={heroPoster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Vidéo Hismar : menuiserie clé en main"
+              />
+            ) : (
+              <Image
+                src="/uploads/cover-hero.jpg"
+                alt="Intérieur de villa en bois sur mesure Hismar"
+                fill
+                preload
+                sizes="(max-width: 900px) 100vw, 560px"
+                className={styles.cover}
+              />
+            )}
           </div>
         </div>
       </section>
