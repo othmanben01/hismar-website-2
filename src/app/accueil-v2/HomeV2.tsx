@@ -1,28 +1,11 @@
 import Image from "next/image";
-import localFont from "next/font/local";
+import { garamond, lato } from "./fonts";
+import { SiteHeader, SiteFooter, WHATSAPP } from "./SiteChrome";
 import { getRealizationsData, getCategoriesData } from "@/lib/api";
 import { RealisationsGallery } from "@/components/Sections/RealisationsGallery";
 import { LeadForm } from "./LeadForm";
-import { MobileMenu } from "./MobileMenu";
 import { HeroMedia } from "./HeroMedia";
 import styles from "./accueil-v2.module.css";
-
-// Polices de la charte, hébergées dans le projet (licence SIL OFL 1.1).
-// 3 fichiers seulement (au lieu de 6) pour charger la page plus vite.
-const garamond = localFont({
-  src: [{ path: "./fonts/eb-garamond-latin-500-normal.woff2", weight: "500" }],
-  variable: "--font-serif",
-  display: "swap",
-});
-const lato = localFont({
-  src: [
-    { path: "./fonts/lato-latin-400-normal.woff2", weight: "400" },
-    { path: "./fonts/lato-latin-700-normal.woff2", weight: "700" },
-  ],
-  variable: "--font-sans",
-  display: "swap",
-});
-
 
 // Données « entreprise locale » lues par Google (adresse, téléphone, zone d'intervention)
 const LOCAL_BUSINESS = {
@@ -57,7 +40,6 @@ const LOCAL_BUSINESS = {
   knowsAbout: ["Menuiserie bois", "Portes sur mesure", "Placards et dressings", "Cuisines sur mesure"],
 };
 
-const WHATSAPP = "https://wa.me/212662177069";
 
 const PRODUITS = [
   { titre: "Portes d'entrée", texte: "Pivot ou battante, une entrée qui marque.", img: "/uploads/pe-hero.jpg" },
@@ -90,22 +72,7 @@ export async function HomeV2() {
 
   return (
     <div className={`${garamond.variable} ${lato.variable} ${styles.page}`}>
-      {/* NAV */}
-      <header className={styles.header}>
-        <div className={`${styles.wrap} ${styles.nav}`}>
-          <a href="#top" className={styles.logo}>
-            <span className={styles.logoName}>HISMAR</span>
-            <span className={styles.logoYear}>DEPUIS 1968</span>
-          </a>
-          <nav className={styles.menu}>
-            {menu.map((m) => (
-              <a key={m.href} href={m.href}>{m.label}</a>
-            ))}
-          </nav>
-          <a href={WHATSAPP} className={`${styles.btnSmall} ${styles.desktopOnly}`}>WhatsApp</a>
-          <MobileMenu items={menu} whatsapp={WHATSAPP} />
-        </div>
-      </header>
+      <SiteHeader menu={menu} logoHref="#top" />
 
       <script
         type="application/ld+json"
@@ -229,22 +196,7 @@ export async function HomeV2() {
 
       </main>
 
-      {/* FOOTER */}
-      <footer className={styles.footer}>
-        <div className={`${styles.wrap} ${styles.footerInner}`}>
-          <div>
-            <span className={styles.logoName}>HISMAR</span>
-            <p className={styles.tagline}>1968. Le bois élevé au rang d&apos;art.</p>
-          </div>
-          <div className={styles.footerLinks}>
-            <span>48 Rue 10, Bd du Fouarat, Casablanca</span>
-            <span>Lun – Ven : 8h – 18h · Sam : 8h – 13h</span>
-            <a href="tel:+212662177069">06 62 17 70 69</a>
-            <a href="mailto:hismar.menuiserie.1968@gmail.com">hismar.menuiserie.1968@gmail.com</a>
-            <a href="https://www.instagram.com/hismarmenuiserie.ma">@hismarmenuiserie.ma</a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
