@@ -117,6 +117,7 @@ export function LeadForm() {
         </p>
         <a
           href={whatsappLink()}
+          data-no-ads-track
           target="_blank"
           rel="noopener noreferrer"
           className={styles.btnPrimary}
