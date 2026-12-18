@@ -3,6 +3,8 @@ import Script from "next/script";
 import fs from "fs";
 import path from "path";
 import { Providers } from "@/components/Providers";
+import { AdsClickTracker } from "@/components/AdsClickTracker";
+import { GOOGLE_ADS_ID } from "@/utils/tracking";
 import "./globals.css";
 
 const GA_MEASUREMENT_ID = "G-DPBNLCDD0V";
@@ -71,9 +73,11 @@ export default function RootLayout({
           {`window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${GA_MEASUREMENT_ID}');`}
+          gtag('config', '${GA_MEASUREMENT_ID}');
+          gtag('config', '${GOOGLE_ADS_ID}');`}
         </Script>
         <Script id="ga-lib" src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="lazyOnload" />
+        <AdsClickTracker />
         <Providers initialSlots={initialSlots}>
           {children}
         </Providers>
