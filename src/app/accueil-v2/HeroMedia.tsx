@@ -1,17 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./accueil-v2.module.css";
 
 /**
  * Hero rapide : l'image s'affiche tout de suite (optimisée, prioritaire),
  * la vidéo ne se charge qu'après le chargement complet de la page.
- * Pas de vidéo si le visiteur a activé l'économie de données ou réduit les animations.
+ * Pas de lecture auto si le visiteur a activé l'économie de données ou réduit les animations.
+ * Un bouton « Regarder la vidéo » montre clairement qu'il s'agit d'une vidéo (et active le son).
  */
 export function HeroMedia({ poster, video }: { poster: string; video?: string }) {
   const [showVideo, setShowVideo] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [sound, setSound] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     if (!video) return;
@@ -38,6 +41,26 @@ export function HeroMedia({ poster, video }: { poster: string; video?: string })
     };
   }, [video]);
 
+  // Clic : relance la vidéo du début avec le son, ou coupe le son
+  const toggleSound = () => {
+    const el = videoRef.current;
+    if (!el) {
+      // vidéo pas encore chargée : on la monte, elle démarre avec le son (onLoadedData)
+      setSound(true);
+      setShowVideo(true);
+      return;
+    }
+    if (sound) {
+      el.muted = true;
+      setSound(false);
+    } else {
+      el.currentTime = 0;
+      el.muted = false;
+      el.play().catch(() => {});
+      setSound(true);
+    }
+  };
+
   return (
     <>
       <Image
@@ -52,6 +75,7 @@ export function HeroMedia({ poster, video }: { poster: string; video?: string })
       />
       {showVideo && video && (
         <video
+          ref={videoRef}
           className={`${styles.heroVideo} ${playing ? styles.heroVideoOn : ""}`}
           src={video}
           autoPlay
@@ -59,9 +83,37 @@ export function HeroMedia({ poster, video }: { poster: string; video?: string })
           loop
           playsInline
           preload="auto"
-          aria-hidden="true"
+          aria-label="Vidéo Hismar : menuiserie clé en main"
           onPlaying={() => setPlaying(true)}
+          onLoadedData={(e) => {
+            if (sound) {
+              e.currentTarget.muted = false;
+              e.currentTarget.play().catch(() => {});
+            }
+          }}
         />
+      )}
+      {video && (
+        <button
+          type="button"
+          className={styles.videoBtn}
+          onClick={toggleSound}
+          aria-label={sound ? "Couper le son de la vidéo" : "Regarder la vidéo avec le son"}
+        >
+          <span className={styles.videoBtnIcon} aria-hidden="true">
+            {sound ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+                <path d="M17 9l4 6M21 9l-4 6" />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            )}
+          </span>
+          {sound ? "Couper le son" : "Regarder la vidéo"}
+        </button>
       )}
     </>
   );

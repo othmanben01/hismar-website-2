@@ -97,6 +97,21 @@
   opacity: 0; transition: opacity .6s ease;
 }
 .heroVideoOn { opacity: 1; }
+/* Bouton vidéo : montre que le hero est une vidéo */
+.videoBtn {
+  position: absolute; left: 14px; bottom: 14px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 0 16px 0 6px; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(28, 20, 16, .72); color: #fff;
+  font-family: var(--sans); font-size: 14px; font-weight: 700;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  -webkit-tap-highlight-color: transparent;
+}
+.videoBtnIcon {
+  width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--night);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.videoBtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* ── Produits : carrousel horizontal sur mobile ── */
 .grid4 {
