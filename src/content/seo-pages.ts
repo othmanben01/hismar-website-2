@@ -67,10 +67,17 @@ const CTA_ZONE_LINKS = [
   "menuiserie-bois-rabat",
 ];
 
+// Zones de villas prioritaires (liées entre elles en « Voir aussi »)
+const ZONES_VILLAS = ["menuiserie-bois-dar-bouazza", "menuiserie-bois-bouskoura"];
+
 // ── Fabrique d'une page ville (texte propre à chaque ville) ──
 function ville(opts: {
   slug: string;
   nom: string;
+  /** nom affiché dans le titre et le H1 (par défaut : nom) */
+  titreNom?: string;
+  /** autres mots pour retrouver les réalisations de la zone */
+  motsGalerie?: string[];
   image: { src: string; alt: string };
   intro: string[];
   contexte: Section;
@@ -78,14 +85,15 @@ function ville(opts: {
   faqLocale: Faq;
 }): SeoPage {
   const { nom } = opts;
+  const t = opts.titreNom ?? nom;
   return {
     slug: opts.slug,
     kind: "ville",
     navLabel: nom,
-    title: `Menuiserie Bois sur Mesure à ${nom} | Hismar depuis 1968`,
-    description: `Menuiserie bois sur mesure à ${nom} : portes, placards, dressings et cuisines pour villas neuves. Fabriqué dans notre atelier de Casablanca, posé par nos équipes.`,
+    title: `Menuiserie Bois sur Mesure à ${t} | Hismar depuis 1968`,
+    description: `Menuiserie bois sur mesure à ${t} : portes, placards, dressings et cuisines pour villas neuves. Fabriqué dans notre atelier de Casablanca, posé par nos équipes.`,
     eyebrow: `MENUISERIE BOIS · ${nom.toUpperCase()}`,
-    h1: `Menuiserie bois sur mesure à ${nom}`,
+    h1: `Menuiserie bois sur mesure à ${t}`,
     intro: opts.intro,
     image: opts.image,
     sections: [
@@ -109,8 +117,13 @@ function ville(opts: {
       },
     ],
     faq: [opts.faqLocale, FAQ_PLANS, FAQ_DELAIS, FAQ_MATERIAUX, FAQ_DEVIS],
-    galleryKeywords: [nom],
-    related: ["menuiserie-bois-casablanca", "portes-interieures", "placards", "cuisines"],
+    galleryKeywords: [nom, ...(opts.motsGalerie ?? [])],
+    related: [
+      ...ZONES_VILLAS.filter((z) => z !== opts.slug),
+      "portes-interieures",
+      "placards",
+      "cuisines",
+    ],
   };
 }
 
@@ -564,22 +577,24 @@ export const SEO_PAGES: SeoPage[] = [
   ville({
     slug: "menuiserie-bois-dar-bouazza",
     nom: "Dar Bouazza",
+    titreNom: "Dar Bouazza et Tamaris",
+    motsGalerie: ["tamaris"],
     image: { src: "/uploads/pe-hero.jpg", alt: "Villa avec grande porte pivot en bois" },
     intro: [
-      "Dar Bouazza, sur la côte au sud-ouest de Casablanca, compte de nombreuses villas récentes et en construction. Hismar y réalise la menuiserie bois sur mesure : portes, placards, dressings et cuisines.",
+      "Dar Bouazza et Tamaris, sur la côte au sud-ouest de Casablanca, comptent de nombreuses villas récentes et en construction. Hismar y réalise la menuiserie bois sur mesure : portes, placards, dressings et cuisines.",
       "Notre atelier de Casablanca est proche : nous venons prendre les mesures sur votre chantier, puis fabriquons et posons chaque élément avec nos équipes.",
     ],
     contexte: {
       h2: "Des villas pensées pour la lumière et l'espace",
       paras: [
-        "Les villas de Dar Bouazza jouent souvent sur les grands volumes et les baies ouvertes. Le bois y apporte de la chaleur : portes pivot en noyer à l'entrée, habillages muraux dans les séjours, dressings pleine hauteur dans les suites.",
+        "Les villas de Dar Bouazza et de Tamaris jouent souvent sur les grands volumes et les baies ouvertes. Le bois y apporte de la chaleur : portes pivot en noyer à l'entrée, habillages muraux dans les séjours, dressings pleine hauteur dans les suites.",
       ],
     },
     logistique:
-      "Nous intervenons à Dar Bouazza pour la prise de mesures, puis pour la livraison et la pose. Le suivi est assuré par la même équipe du premier rendez-vous jusqu'à la fin de la pose.",
+      "Nous intervenons à Dar Bouazza, à Tamaris et dans les lotissements de la côte pour la prise de mesures, puis pour la livraison et la pose. Le suivi est assuré par la même équipe du premier rendez-vous jusqu'à la fin de la pose.",
     faqLocale: {
-      q: "Intervenez-vous à Dar Bouazza ?",
-      a: "Oui. Dar Bouazza fait partie de nos zones d'intervention régulières. Nous nous déplaçons pour la prise de mesures, puis pour la livraison et la pose.",
+      q: "Intervenez-vous à Dar Bouazza et à Tamaris ?",
+      a: "Oui. Dar Bouazza et Tamaris font partie de nos zones d'intervention régulières. Nous nous déplaçons pour la prise de mesures, puis pour la livraison et la pose.",
     },
   }),
   ville({
@@ -587,7 +602,7 @@ export const SEO_PAGES: SeoPage[] = [
     nom: "Bouskoura",
     image: { src: "/uploads/cu-hero.jpg", alt: "Cuisine sur mesure avec îlot dans une villa" },
     intro: [
-      "Bouskoura, au sud de Casablanca, accueille de nombreux projets de villas. Hismar y réalise la menuiserie bois sur mesure : portes, placards, dressings, cuisines et habillages.",
+      "Bouskoura, au sud de Casablanca, accueille de nombreux projets de villas, de Bouskoura Ville Verte aux lotissements en bordure de forêt. Hismar y réalise la menuiserie bois sur mesure : portes, placards, dressings, cuisines et habillages.",
       "Tout est fabriqué dans notre atelier de Casablanca, puis livré et posé par nos équipes sur votre chantier.",
     ],
     contexte: {

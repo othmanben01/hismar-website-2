@@ -47,10 +47,10 @@ export function SiteFooter() {
         </nav>
         <nav aria-label="Zones d'intervention" className={styles.footerLinks}>
           <span className={styles.footerTitle}>Zones d&apos;intervention</span>
-          <Link href="/menuiserie-bois-casablanca">Casablanca</Link>
           {villes.map((v) => (
             <Link key={v.href} href={v.href}>{v.label}</Link>
           ))}
+          <Link href="/menuiserie-bois-casablanca">Casablanca</Link>
         </nav>
         <div className={styles.footerLinks}>
           <span className={styles.footerTitle}>Contact</span>
