@@ -91,7 +91,7 @@ export function trackingText(a: Attribution | null): string {
 export function whatsappRefLines(): string[] {
   const a = getAttribution();
   if (!a) return [];
-  return ["", `Réf : ${a.source}`, ...(a.keyword ? [`Tracking : ${a.keyword}`] : [])];
+  return ["", `Réf : ${a.source}`, ...(a.keyword ? [`Recherche : ${a.keyword}`] : [])];
 }
 
 /** Données envoyées à /api/lead (e-mail + CRM). */
