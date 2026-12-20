@@ -86,11 +86,12 @@ export function trackingText(a: Attribution | null): string {
   return parts.join(" · ");
 }
 
-/** Lignes à ajouter à la fin d'un message WhatsApp. */
+/** Lignes à ajouter à la fin d'un message WhatsApp : la source, et le mot-clé s'il y en a un.
+ *  (Le détail complet — appareil, pages, campagne — va seulement dans l'e-mail et le CRM.) */
 export function whatsappRefLines(): string[] {
   const a = getAttribution();
   if (!a) return [];
-  return ["", `Réf : ${a.source}`, `Tracking : ${trackingText(a)}`];
+  return ["", `Réf : ${a.source}`, ...(a.keyword ? [`Tracking : ${a.keyword}`] : [])];
 }
 
 /** Données envoyées à /api/lead (e-mail + CRM). */

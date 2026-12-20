@@ -95,40 +95,50 @@ export function LeadForm({ initialProduct }: { initialProduct?: QuoteProduct } =
     setError("");
     setStatus("sending");
 
-    try {
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          full_name: nom,
-          phone_number: tel,
-          construction_state: chantier,
-          construction_type: bien,
-          products: produits,
-          city: ville,
-          surface,
-          start_delay: delai ?? "",
-          description,
-          tracking: attributionPayload(),
-        }),
-      });
-      if (!response.ok) {
-        setStatus("failed");
-        return;
-      }
-    } catch {
-      setStatus("failed");
-      return;
-    }
-    setStatus("sent");
+    // 1. Envoi par e-mail + CRM en arrière-plan (keepalive : part même si on quitte la page)
+    fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        full_name: nom,
+        phone_number: tel,
+        construction_state: chantier,
+        construction_type: bien,
+        products: produits,
+        city: ville,
+        surface,
+        start_delay: delai ?? "",
+        description,
+        tracking: attributionPayload(),
+      }),
+    }).catch(() => {});
+
+    // 2. Conversion + ouverture immédiate de WhatsApp avec le message prérempli
+    //    (tout de suite dans le clic : après un « await », Safari bloquerait l'ouverture)
     trackConversion("form_submit", "Lead");
+    window.open(whatsappLink(), "_blank");
+    setStatus("sent");
   };
 
   if (status === "sent") {
     return (
       <div className={styles.formCard} role="status">
-        <h3 className={styles.formTitle}>Votre demande a été envoyée.</h3>
-        <p className={styles.text}>Notre équipe vous recontactera au numéro indiqué.</p>
+        <h3 className={styles.formTitle}>Votre demande est bien envoyée.</h3>
+        <p className={styles.text}>
+          Pour échanger plus vite, appuyez sur « Envoyer » dans WhatsApp. WhatsApp ne s&apos;est pas ouvert ?
+          Utilisez le bouton ci-dessous.
+        </p>
+        <a
+          href={whatsappLink()}
+          data-no-ads-track
+          data-no-ref
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.btnPrimary}
+        >
+          Ouvrir WhatsApp
+        </a>
       </div>
     );
   }
@@ -233,7 +243,7 @@ export function LeadForm({ initialProduct }: { initialProduct?: QuoteProduct } =
       {status === "failed" && (
         <div role="alert">
           <p className={styles.error}>La demande n’a pas pu être envoyée. Réessayez ou transmettez-la via WhatsApp.</p>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={styles.btnOutline}>
+          <a href={whatsappLink()} data-no-ref target="_blank" rel="noopener noreferrer" className={styles.btnOutline}>
             Continuer sur WhatsApp
           </a>
         </div>
