@@ -84,7 +84,7 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
 
   return (
     <div className={`${garamond.variable} ${lato.variable} ${styles.page}`}>
-      {page.slug === "cuisines" && <DynamicRemarketing itemId="cuisines" />}
+      {page.remarketingId && <DynamicRemarketing itemId={page.remarketingId} />}
       <SiteHeader menu={menu} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 

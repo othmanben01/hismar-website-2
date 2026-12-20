@@ -27,6 +27,7 @@
 .page section { scroll-margin-top: 64px; }
 .productSamples { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; margin: 20px 0; }
 .productSamples figure { margin: 0; }
+.productSamples:has(> figure:only-child) { max-width: 420px; }
 .productSampleImage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: var(--cream); }
 .productSamples figcaption { margin-top: 6px; font-size: 13px; }
 

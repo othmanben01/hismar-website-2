@@ -28,7 +28,9 @@ export type SeoPage = {
   /** mots recherchés dans le titre / la catégorie des réalisations Kangaroo */
   galleryKeywords: string[];
   quoteProduct?: QuoteProduct;
-  related: string[]; // slugs (ou chemins existants commençant par "/")
+  /** identifiant Google Ads remarketing dynamique */
+  remarketingId?: string;
+  related: string[]; // slugs des pages liées
 };
 
 // ── FAQ communes (reprises et adaptées selon les pages) ──
@@ -108,11 +110,269 @@ function ville(opts: {
     ],
     faq: [opts.faqLocale, FAQ_PLANS, FAQ_DELAIS, FAQ_MATERIAUX, FAQ_DEVIS],
     galleryKeywords: [nom],
-    related: ["menuiserie-bois-casablanca", "portes-invisibles", "dressings", "/cuisines"],
+    related: ["menuiserie-bois-casablanca", "portes-invisibles", "dressings", "cuisines"],
   };
 }
 
 export const SEO_PAGES: SeoPage[] = [
+  // ═══════════ PAGES PRODUITS ═══════════
+  {
+    slug: "portes-entree",
+    kind: "theme",
+    navLabel: "Portes d'entrée",
+    title: "Porte d'Entrée en Bois sur Mesure à Casablanca | Hismar Menuiserie",
+    description:
+      "Portes d'entrée pivotantes et battantes sur mesure à Casablanca. Vantaux pressés sur presse ORMA, encadrement en fer, vernis marin italien, serrure 3 points au choix.",
+    eyebrow: "PORTES D'ENTRÉE · SUR MESURE",
+    h1: "Porte d'entrée en bois sur mesure",
+    intro: [
+      "Portes pivotantes et battantes fabriquées dans notre atelier à Casablanca. Les vantaux sont pressés sur notre presse hydraulique italienne ORMA.",
+      "La porte pivot peut aller du sol au plafond selon la configuration de l'entrée, avec une face intérieure en bois massif ou en placage naturel.",
+    ],
+    image: { src: "/uploads/pe-hero.jpg", alt: "Porte d'entrée pivot en bois sol-plafond" },
+    sections: [
+      {
+        h2: "Trois finitions pour la face extérieure",
+        paras: ["La face extérieure de la porte pivotante se décline en bois massif, en HPL compact ou en composite."],
+        images: [
+          { src: "/uploads/pe-fin-1.jpg", label: "Bois massif" },
+          { src: "/uploads/pe-fin-2.jpg", label: "HPL compact" },
+          { src: "/uploads/pe-fin-3.jpg", label: "Composite" },
+        ],
+      },
+      {
+        h2: "Vernis marin italien",
+        paras: ["Les faces extérieures en bois sont finies au vernis marin italien, appliqué dans notre atelier à Casablanca."],
+        images: [{ src: "/uploads/pe-traitement.jpg", label: "Finition au vernis marin" }],
+      },
+      {
+        h2: "Structure, pivots et serrure",
+        paras: ["Le vantail de la porte pivotante intègre un encadrement en fer."],
+        images: [{ src: "/uploads/pe-acier.jpg", label: "Encadrement en fer dans le vantail" }],
+        bullets: [
+          "Pivots de 600 kg ou 1 tonne selon les dimensions et le poids du vantail",
+          "Serrure de sécurité à 3 points au choix du client",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Quelle est la différence entre une porte pivot et une porte battante ?",
+        a: "La porte battante tourne sur des paumelles fixées sur le côté. La porte pivot tourne sur un axe placé en haut et en bas du vantail, ce qui permet de très grands formats, jusqu'au sol-plafond selon la configuration de l'entrée.",
+      },
+      {
+        q: "Quelle serrure et quels pivots pour une porte d'entrée ?",
+        a: "Une serrure de sécurité à 3 points, au choix du client. Les pivots sont choisis selon les dimensions et le poids du vantail : 600 kg ou 1 tonne.",
+      },
+      FAQ_DELAIS,
+      FAQ_DEVIS,
+    ],
+    galleryKeywords: ["entrée", "entree", "pivot"],
+    quoteProduct: "Portes",
+    remarketingId: "portes-entree",
+    related: ["portes-pivot", "portes-interieures", "portes-invisibles", "menuiserie-bois-casablanca"],
+  },
+  {
+    slug: "portes-interieures",
+    kind: "theme",
+    navLabel: "Portes intérieures",
+    title: "Portes Intérieures en Bois sur Mesure à Casablanca | Hismar Menuiserie",
+    description:
+      "Portes intérieures battantes et invisibles sur mesure à Casablanca. Pressage ORMA, 5 essences de placage, paumelles invisibles et option isolation.",
+    eyebrow: "PORTES INTÉRIEURES · SUR MESURE",
+    h1: "Portes intérieures en bois sur mesure",
+    intro: [
+      "Portes battantes classiques et portes invisibles fabriquées dans notre atelier à Casablanca. Sur la porte invisible, le vantail et le chambranle sont dans le même plan lorsque la porte est fermée.",
+      "Les vantaux sont pressés sur notre presse hydraulique italienne ORMA. Finitions selon le modèle : bois massif, placage naturel ou laque.",
+    ],
+    image: { src: "/uploads/pi-hero.jpg", alt: "Porte intérieure invisible à fleur du chambranle" },
+    sections: [
+      {
+        h2: "Cinq essences de placage",
+        paras: [
+          "Les feuilles de placage sont sélectionnées pour la symétrie des veines et la continuité du grain. Nos matières premières bois proviennent de forêts gérées durablement, certifiées FSC.",
+        ],
+        images: [
+          { src: "/uploads/pi-bois-1.jpg", label: "Eucalyptus" },
+          { src: "/uploads/pi-bois-2.jpg", label: "Noyer" },
+          { src: "/uploads/pi-bois-3.jpg", label: "Dibetou" },
+          { src: "/uploads/pi-bois-4.jpg", label: "Iroko" },
+          { src: "/uploads/pi-bois-5.jpg", label: "Chêne" },
+        ],
+      },
+      {
+        h2: "La porte invisible",
+        paras: ["Le vantail affleure le chambranle : porte fermée, on ne voit qu'une surface continue."],
+        bullets: ["Paumelles invisibles encastrées", "Serrure magnétique au choix du client"],
+      },
+      {
+        h2: "Option isolation",
+        paras: [
+          "Laine de verre à l'intérieur du vantail et calfeutrement à la mousse polyuréthane entre le cadre et le faux-cadre.",
+        ],
+      },
+      {
+        h2: "La porte battante",
+        paras: [
+          "Fabriquée sur mesure à Casablanca, avec pressage sur notre presse hydraulique italienne ORMA. Finition bois, placage naturel ou laque selon le modèle.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Qu'est-ce qu'une porte invisible ?",
+        a: "Une porte dont le vantail est dans le même plan que le chambranle lorsqu'elle est fermée. Les paumelles sont encastrées et la serrure magnétique est au choix du client.",
+      },
+      {
+        q: "Peut-on isoler une porte intérieure ?",
+        a: "Oui, en option : laine de verre à l'intérieur du vantail et calfeutrement à la mousse polyuréthane entre le cadre et le faux-cadre.",
+      },
+      FAQ_MATERIAUX,
+      FAQ_DELAIS,
+      FAQ_DEVIS,
+    ],
+    galleryKeywords: ["invisible", "porte"],
+    quoteProduct: "Portes",
+    remarketingId: "portes-interieures",
+    related: ["portes-invisibles", "portes-entree", "placards", "menuiserie-bois-casablanca"],
+  },
+  {
+    slug: "placards",
+    kind: "theme",
+    navLabel: "Placards & dressings",
+    title: "Placards et Dressings sur Mesure à Casablanca | Hismar Menuiserie",
+    description:
+      "Placards et dressings sur mesure à Casablanca. Cinq façades au choix, MDF européen certifié E1, quincaillerie Blum garantie 20 ans, plans 2D et 3D offerts.",
+    eyebrow: "PLACARDS & DRESSINGS · SUR MESURE",
+    h1: "Placards et dressings sur mesure",
+    intro: [
+      "Placards pleine hauteur, dressings ouverts ou fermés, avec penderies, étagères et tiroirs selon vos besoins.",
+      "Pour un effet habillage mural, les portes sont intégrées dans un panneau sol-plafond, sans cadre visible. Les plans 2D et 3D sont offerts pour valider chaque détail avant fabrication.",
+    ],
+    image: { src: "/uploads/pl-hero.jpg", alt: "Placard sol-plafond effet habillage mural" },
+    sections: [
+      {
+        h2: "Cinq types de façades",
+        paras: ["Les portes vitrées à cadre aluminium sont fabriquées sur mesure dans notre atelier."],
+        images: [
+          { src: "/uploads/pl-fac-1.jpg", label: "MDF mélaminé" },
+          { src: "/uploads/pl-fac-2.jpg", label: "HDF laqué" },
+          { src: "/uploads/pl-fac-3.jpg", label: "Verre et cadre aluminium" },
+          { src: "/uploads/pl-fac-4.jpg", label: "Placage naturel" },
+          { src: "/uploads/pl-fac-5.jpg", label: "Rotin" },
+        ],
+      },
+      {
+        h2: "MDF européen certifié E1",
+        paras: ["Panneaux MDF importés d'Europe, certifiés aux normes européennes E1, à densité homogène. Bases disponibles :"],
+        bullets: ["MDF standard", "Latte", "Isoplane", "Bois massif"],
+        images: [{ src: "/uploads/pl-mdf.jpg", label: "Panneau MDF" }],
+      },
+      {
+        h2: "Socle et chants",
+        paras: [
+          "Socle en bois de sapin non traité. Chants PVC plaqués sur les panneaux MDF avec notre plaqueuse automatique SCM.",
+        ],
+        images: [{ src: "/uploads/pl-3d.jpg", label: "Plaqueuse automatique SCM" }],
+      },
+      {
+        h2: "Quincaillerie Blum",
+        paras: [
+          "Glissières, charnières et systèmes de tirage Blum, avec fermeture douce. La quincaillerie Blum est garantie 20 ans.",
+        ],
+        images: [{ src: "/uploads/pl-blum.jpg", label: "Quincaillerie Blum" }],
+      },
+      {
+        h2: "Plans 2D et 3D offerts",
+        paras: ["Vous validez l'aménagement et les finitions sur plan avant la fabrication."],
+      },
+    ],
+    faq: [
+      {
+        q: "Quelle différence entre un placard et un dressing ?",
+        a: "Un placard est fermé par des portes, souvent pleine hauteur dans une chambre ou un couloir. Un dressing peut être ouvert ou fermé, dans une pièce dédiée ou intégré à la chambre. Nous adaptons le format à la surface disponible.",
+      },
+      FAQ_PLANS,
+      FAQ_MATERIAUX,
+      FAQ_DELAIS,
+      FAQ_DEVIS,
+    ],
+    galleryKeywords: ["placard", "dressing"],
+    quoteProduct: "Placards",
+    remarketingId: "placards-dressings",
+    related: ["dressings", "cuisines", "portes-interieures", "menuiserie-bois-casablanca"],
+  },
+  {
+    slug: "cuisines",
+    kind: "theme",
+    navLabel: "Cuisines",
+    title: "Cuisines sur mesure à Casablanca | Hismar Menuiserie",
+    description:
+      "Cuisines sur mesure à Casablanca. Caissons au choix, façades fabriquées en atelier, cinq matériaux de plans de travail et quincaillerie Blum garantie 20 ans.",
+    eyebrow: "CUISINES · SUR MESURE",
+    h1: "Cuisine sur mesure à Casablanca",
+    intro: [
+      "Nous concevons, fabriquons et posons votre cuisine sur mesure. Vous choisissez les caissons, les façades et le plan de travail avec notre équipe.",
+      "Les plans 2D et 3D sont offerts pour vous permettre de valider l’aménagement et les finitions avant fabrication dans notre atelier de Casablanca.",
+    ],
+    image: { src: "/uploads/cu-hero.jpg", alt: "Cuisine contemporaine avec îlot" },
+    sections: [
+      {
+        h2: "Caissons, socles et chants",
+        paras: [
+          "Le matériau des caissons est au choix du client. Le bois latté fait partie des options proposées.",
+          "Nous utilisons un socle en bois de sapin non traité. Les chants PVC des panneaux MDF sont collés à 190 °C sur notre plaqueuse automatique SCM.",
+        ],
+        images: [{ src: "/uploads/cu-panneau.jpg", label: "Détail des panneaux" }],
+      },
+      {
+        h2: "Cinq types de façades",
+        paras: [
+          "Nous fabriquons les portes vitrées à cadre aluminium dans notre atelier, notamment pour les vitrines et les meubles hauts. Les panneaux décoratifs se déclinent, selon les références, en brillant, haut brillant ou extra-mat. Les références présentées incluent Egger, Alvic et Finsa.",
+        ],
+        images: [
+          { src: "/uploads/cu-fac-1.jpg", label: "MDF mélaminé" },
+          { src: "/uploads/cu-fac-2.jpg", label: "HDF laqué" },
+          { src: "/uploads/cu-fac-3.jpg", label: "Verre et cadre aluminium" },
+          { src: "/uploads/cu-fac-4.jpg", label: "Placage naturel" },
+          { src: "/uploads/cu-fac-5.jpg", label: "Rotin" },
+        ],
+      },
+      {
+        h2: "Cinq matériaux de plan de travail",
+        images: [
+          { src: "/uploads/cu-pt-1.jpg", label: "Dekton" },
+          { src: "/uploads/cu-pt-2.jpg", label: "Céramique" },
+          { src: "/uploads/cu-pt-3.jpg", label: "Quartz" },
+          { src: "/uploads/cu-pt-4.jpg", label: "Granit" },
+          { src: "/uploads/cu-pt-5.jpg", label: "Stratifié compact" },
+        ],
+      },
+      {
+        h2: "Quincaillerie Blum",
+        paras: [
+          "Charnières, tiroirs et coulisses selon l’aménagement choisi. La quincaillerie Blum est garantie 20 ans.",
+        ],
+        images: [{ src: "/uploads/cu-blum.jpg", label: "Détail de quincaillerie Blum" }],
+      },
+    ],
+    faq: [
+      {
+        q: "Puis-je choisir le matériau des caissons et du plan de travail ?",
+        a: "Oui. Vous choisissez le matériau des caissons et du plan de travail. Le bois latté fait partie des options pour les caissons.",
+      },
+      {
+        q: "Les plans 2D et 3D sont-ils inclus pour la cuisine ?",
+        a: "Oui. Ils sont offerts et vous permettent de valider l’aménagement de la cuisine avant fabrication.",
+      },
+      FAQ_DELAIS,
+      FAQ_DEVIS,
+    ],
+    galleryKeywords: ["cuisine", "kitchen"],
+    quoteProduct: "Cuisines",
+    remarketingId: "cuisines",
+    related: ["placards", "dressings", "portes-interieures", "menuiserie-bois-casablanca"],
+  },
   // ═══════════ PAGE PILIER ═══════════
   {
     slug: "menuiserie-bois-casablanca",
@@ -219,7 +479,7 @@ export const SEO_PAGES: SeoPage[] = [
       FAQ_DEVIS,
     ],
     galleryKeywords: ["invisible"],
-    related: ["cuisines", "portes-pivot", "/portes-interieures", "dressings", "menuiserie-bois-casablanca"],
+    related: ["cuisines", "portes-pivot", "portes-interieures", "dressings", "menuiserie-bois-casablanca"],
   },
   {
     slug: "portes-pivot",
@@ -267,7 +527,7 @@ export const SEO_PAGES: SeoPage[] = [
       FAQ_DEVIS,
     ],
     galleryKeywords: ["pivot", "entrée", "entree"],
-    related: ["/portes-entree", "portes-invisibles", "cuisines", "menuiserie-bois-casablanca"],
+    related: ["portes-entree", "portes-invisibles", "cuisines", "menuiserie-bois-casablanca"],
   },
   {
     slug: "dressings",
@@ -315,77 +575,7 @@ export const SEO_PAGES: SeoPage[] = [
       FAQ_DEVIS,
     ],
     galleryKeywords: ["dressing", "placard"],
-    related: ["/placards", "portes-invisibles", "cuisines", "menuiserie-bois-casablanca"],
-  },
-  {
-    slug: "cuisines",
-    kind: "theme",
-    navLabel: "Cuisines",
-    title: "Cuisines sur mesure à Casablanca | Hismar Menuiserie",
-    description:
-      "Cuisines sur mesure à Casablanca. Caissons au choix, façades fabriquées en atelier, cinq matériaux de plans de travail et quincaillerie Blum garantie 20 ans.",
-    eyebrow: "CUISINES · SUR MESURE",
-    h1: "Cuisine sur mesure à Casablanca",
-    intro: [
-      "Nous concevons, fabriquons et posons votre cuisine sur mesure. Vous choisissez les caissons, les façades et le plan de travail avec notre équipe.",
-      "Les plans 2D et 3D sont offerts pour vous permettre de valider l’aménagement et les finitions avant fabrication dans notre atelier de Casablanca.",
-    ],
-    image: { src: "/uploads/cu-hero.jpg", alt: "Cuisine contemporaine avec îlot" },
-    sections: [
-      {
-        h2: "Caissons, socles et chants",
-        paras: [
-          "Le matériau des caissons est au choix du client. Le bois latté fait partie des options proposées.",
-          "Nous utilisons un socle en bois de sapin non traité. Les chants PVC des panneaux MDF sont collés à 190 °C sur notre plaqueuse automatique SCM.",
-        ],
-        images: [{ src: "/uploads/cu-panneau.jpg", label: "Détail des panneaux" }],
-      },
-      {
-        h2: "Cinq types de façades",
-        paras: [
-          "Nous fabriquons les portes vitrées à cadre aluminium dans notre atelier, notamment pour les vitrines et les meubles hauts. Les panneaux décoratifs se déclinent, selon les références, en brillant, haut brillant ou extra-mat. Les références présentées incluent Egger, Alvic et Finsa.",
-        ],
-        images: [
-          { src: "/uploads/cu-fac-1.jpg", label: "MDF mélaminé" },
-          { src: "/uploads/cu-fac-2.jpg", label: "HDF laqué" },
-          { src: "/uploads/cu-fac-3.jpg", label: "Verre et cadre aluminium" },
-          { src: "/uploads/cu-fac-4.jpg", label: "Placage naturel" },
-          { src: "/uploads/cu-fac-5.jpg", label: "Rotin" },
-        ],
-      },
-      {
-        h2: "Cinq matériaux de plan de travail",
-        images: [
-          { src: "/uploads/cu-pt-1.jpg", label: "Dekton" },
-          { src: "/uploads/cu-pt-2.jpg", label: "Céramique" },
-          { src: "/uploads/cu-pt-3.jpg", label: "Quartz" },
-          { src: "/uploads/cu-pt-4.jpg", label: "Granit" },
-          { src: "/uploads/cu-pt-5.jpg", label: "Stratifié compact" },
-        ],
-      },
-      {
-        h2: "Quincaillerie Blum",
-        paras: [
-          "Charnières, tiroirs et coulisses selon l’aménagement choisi. La quincaillerie Blum est garantie 20 ans.",
-        ],
-        images: [{ src: "/uploads/cu-blum.jpg", label: "Détail de quincaillerie Blum" }],
-      },
-    ],
-    faq: [
-      {
-        q: "Puis-je choisir le matériau des caissons et du plan de travail ?",
-        a: "Oui. Vous choisissez le matériau des caissons et du plan de travail. Le bois latté fait partie des options pour les caissons.",
-      },
-      {
-        q: "Les plans 2D et 3D sont-ils inclus pour la cuisine ?",
-        a: "Oui. Ils sont offerts et vous permettent de valider l’aménagement de la cuisine avant fabrication.",
-      },
-      FAQ_DELAIS,
-      FAQ_DEVIS,
-    ],
-    galleryKeywords: ["cuisine", "kitchen"],
-    quoteProduct: "Cuisines",
-    related: ["/placards", "dressings", "/portes-interieures", "menuiserie-bois-casablanca"],
+    related: ["placards", "portes-invisibles", "cuisines", "menuiserie-bois-casablanca"],
   },
   {
     slug: "plafonds-bois",
@@ -543,14 +733,7 @@ export const SEO_PAGES: SeoPage[] = [
 export const SEO_PAGE_BY_SLUG = Object.fromEntries(SEO_PAGES.map((p) => [p.slug, p]));
 
 // Pages produits existantes (ancien design, gardées pour le remarketing Google Ads)
-export const EXISTING_PAGES: Record<string, string> = {
-  "/portes-entree": "Portes d'entrée",
-  "/portes-interieures": "Portes intérieures",
-  "/placards": "Placards",
-};
-
 export function labelFor(ref: string): string {
-  if (ref.startsWith("/")) return EXISTING_PAGES[ref] ?? ref;
   return SEO_PAGE_BY_SLUG[ref]?.navLabel ?? ref;
 }
 export function hrefFor(ref: string): string {

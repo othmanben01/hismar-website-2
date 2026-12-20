@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MobileMenu } from "./MobileMenu";
-import { SEO_PAGES, EXISTING_PAGES } from "@/content/seo-pages";
+import { SEO_PAGES } from "@/content/seo-pages";
 import styles from "./accueil-v2.module.css";
 
 export const WHATSAPP = "https://wa.me/212662177069";
@@ -29,10 +29,7 @@ export function SiteHeader({ menu, logoHref = "/" }: { menu: Item[]; logoHref?: 
 
 // Pied de page commun : coordonnées + liens vers toutes les pages (utile pour Google)
 export function SiteFooter() {
-  const themes = [
-    ...SEO_PAGES.filter((p) => p.kind === "theme").map((p) => ({ href: `/${p.slug}`, label: p.navLabel })),
-    ...Object.entries(EXISTING_PAGES).map(([href, label]) => ({ href, label })),
-  ];
+  const themes = SEO_PAGES.filter((p) => p.kind === "theme").map((p) => ({ href: `/${p.slug}`, label: p.navLabel }));
   const villes = SEO_PAGES.filter((p) => p.kind === "ville").map((p) => ({ href: `/${p.slug}`, label: p.navLabel }));
   return (
     <footer className={styles.footer}>
