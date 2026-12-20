@@ -3,6 +3,7 @@
 import { useState, FormEvent } from "react";
 import styles from "./accueil-v2.module.css";
 import { trackConversion } from "@/utils/tracking";
+import { whatsappRefLines, attributionPayload } from "@/utils/attribution";
 
 const WHATSAPP_NUMBER = "212662177069";
 
@@ -69,6 +70,7 @@ export function LeadForm({ initialProduct }: { initialProduct?: QuoteProduct } =
       delai ? `Démarrage : ${delai}` : "",
       description.trim() ? `Projet : ${description.trim()}` : "",
     ].filter((l, i) => l !== "" || i === 1);
+    lines.push(...whatsappRefLines());
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
   };
 
@@ -107,6 +109,7 @@ export function LeadForm({ initialProduct }: { initialProduct?: QuoteProduct } =
           surface,
           start_delay: delai ?? "",
           description,
+          tracking: attributionPayload(),
         }),
       });
       if (!response.ok) {
