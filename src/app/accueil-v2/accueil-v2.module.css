@@ -207,12 +207,12 @@
 .projetVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--night); }
 .playBtn {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  width: 60px; height: 60px; border-radius: 50%; border: 2px solid #fff; cursor: pointer;
+  width: 56px; height: 56px; border-radius: 50%; border: 0; cursor: pointer;
   display: flex; align-items: center; justify-content: center; padding-left: 3px;
-  background: var(--brown); color: #fff; box-shadow: 0 4px 16px rgba(28, 20, 16, .35);
+  background: rgba(0, 0, 0, .5); color: #fff;
 }
-.playBtn:hover { background: var(--brown-dark); }
-.playBtn:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
+.playBtn:hover { background: rgba(0, 0, 0, .65); }
+.playBtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* ── Réalisations : carrousel (glisser sur mobile, flèches sur ordinateur) ── */
 .carousel { display: flex; flex-direction: column; gap: 12px; }
