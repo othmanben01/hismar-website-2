@@ -61,6 +61,25 @@ export async function POST(req: NextRequest) {
     ? body.products.filter((p): p is string => typeof p === "string" && LISTS.products.includes(p))
     : [];
 
+  // Provenance (Google Ads, Meta, SEO…) envoyée par le site
+  const t = (body.tracking && typeof body.tracking === "object" ? body.tracking : {}) as Record<string, unknown>;
+  const tracking = {
+    source: clean(t.source, 60) || "Inconnue",
+    keyword: clean(t.keyword, 120),
+    match_type: clean(t.matchType, 20),
+    campaign: clean(t.campaign, 80),
+    device: clean(t.device, 20),
+    landing_page: clean(t.landingPage, 200),
+    submit_page: clean(t.submitPage, 200),
+  };
+  const trackingLine = [
+    tracking.keyword ? `mot-clé « ${tracking.keyword} »${tracking.match_type ? ` (${tracking.match_type})` : ""}` : "",
+    tracking.campaign ? `campagne ${tracking.campaign}` : "",
+    tracking.device,
+    tracking.landing_page ? `arrivée ${tracking.landing_page}` : "",
+    tracking.submit_page && tracking.submit_page !== tracking.landing_page ? `envoi ${tracking.submit_page}` : "",
+  ].filter(Boolean).join(" · ");
+
   const digits = phone_number.replace(/\D/g, "");
   if (!full_name || digits.length < 9 || !construction_state || !construction_type) {
     return NextResponse.json({ ok: false, error: "missing" }, { status: 400 });
@@ -104,7 +123,9 @@ export async function POST(req: NextRequest) {
     ...(description ? [`Projet : ${description}`] : []),
     "",
     `Score : ${lead_score}/4`,
-    `Source : ${lead.source}`,
+    `Réf : ${tracking.source}`,
+    `Tracking : ${trackingLine || "-"}`,
+    `Formulaire : ${lead.source}`,
     `Date : ${lead.date_added}`,
   ];
 
@@ -120,7 +141,7 @@ export async function POST(req: NextRequest) {
     await transporter.sendMail({
       from: `"Site Hismar" <${user}>`,
       to,
-      subject: `Lead ${lead_score}/4 · ${construction_type} · ${construction_state} · ${full_name}`,
+      subject: `Lead ${lead_score}/4 · ${tracking.source} · ${construction_type} · ${construction_state} · ${full_name}`,
       text: lines.join("\n"),
     });
   };
@@ -149,6 +170,8 @@ export async function POST(req: NextRequest) {
         ...(description ? [`Projet : ${description}`] : []),
           `Score : ${lead_score}/4`,
           `Page : ${lead.source}`,
+          `Réf : ${tracking.source}`,
+          `Tracking : ${trackingLine || "-"}`,
         ].join(" | "),
       }),
     });
