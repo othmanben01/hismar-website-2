@@ -110,7 +110,7 @@ function ville(opts: {
     ],
     faq: [opts.faqLocale, FAQ_PLANS, FAQ_DELAIS, FAQ_MATERIAUX, FAQ_DEVIS],
     galleryKeywords: [nom],
-    related: ["menuiserie-bois-casablanca", "portes-invisibles", "dressings", "cuisines"],
+    related: ["menuiserie-bois-casablanca", "portes-interieures", "placards", "cuisines"],
   };
 }
 
@@ -120,7 +120,7 @@ export const SEO_PAGES: SeoPage[] = [
     slug: "portes-entree",
     kind: "theme",
     navLabel: "Portes d'entrée",
-    title: "Porte d'Entrée en Bois sur Mesure à Casablanca | Hismar Menuiserie",
+    title: "Porte d'Entrée et Porte Pivot en Bois sur Mesure à Casablanca | Hismar",
     description:
       "Portes d'entrée pivotantes et battantes sur mesure à Casablanca. Vantaux pressés sur presse ORMA, encadrement en fer, vernis marin italien, serrure 3 points au choix.",
     eyebrow: "PORTES D'ENTRÉE · SUR MESURE",
@@ -154,6 +154,12 @@ export const SEO_PAGES: SeoPage[] = [
           "Serrure de sécurité à 3 points au choix du client",
         ],
       },
+      {
+        h2: "Conçue pour votre ouverture",
+        paras: [
+          "Une porte pivot se dessine avec la maison : dimensions de la baie, position de l'axe, sens d'ouverture, seuil et finition du sol. Nous prenons les mesures sur place et validons ces détails avec vous avant la fabrication.",
+        ],
+      },
     ],
     faq: [
       {
@@ -170,13 +176,13 @@ export const SEO_PAGES: SeoPage[] = [
     galleryKeywords: ["entrée", "entree", "pivot"],
     quoteProduct: "Portes",
     remarketingId: "portes-entree",
-    related: ["portes-pivot", "portes-interieures", "portes-invisibles", "menuiserie-bois-casablanca"],
+    related: ["portes-interieures", "placards", "cuisines", "menuiserie-bois-casablanca"],
   },
   {
     slug: "portes-interieures",
     kind: "theme",
     navLabel: "Portes intérieures",
-    title: "Portes Intérieures en Bois sur Mesure à Casablanca | Hismar Menuiserie",
+    title: "Portes Intérieures et Portes Invisibles sur Mesure à Casablanca | Hismar",
     description:
       "Portes intérieures battantes et invisibles sur mesure à Casablanca. Pressage ORMA, 5 essences de placage, paumelles invisibles et option isolation.",
     eyebrow: "PORTES INTÉRIEURES · SUR MESURE",
@@ -203,7 +209,12 @@ export const SEO_PAGES: SeoPage[] = [
       {
         h2: "La porte invisible",
         paras: ["Le vantail affleure le chambranle : porte fermée, on ne voit qu'une surface continue."],
-        bullets: ["Paumelles invisibles encastrées", "Serrure magnétique au choix du client"],
+        bullets: [
+          "Paumelles invisibles encastrées",
+          "Serrure magnétique au choix du client",
+          "Intégration possible dans un habillage mural en bois",
+          "Idéale pour dissimuler un dressing, une buanderie, un bureau ou des toilettes",
+        ],
       },
       {
         h2: "Option isolation",
@@ -227,6 +238,14 @@ export const SEO_PAGES: SeoPage[] = [
         q: "Peut-on isoler une porte intérieure ?",
         a: "Oui, en option : laine de verre à l'intérieur du vantail et calfeutrement à la mousse polyuréthane entre le cadre et le faux-cadre.",
       },
+      {
+        q: "Une porte invisible peut-elle être peinte comme le mur ?",
+        a: "Oui. Nous fabriquons des portes invisibles prêtes à peindre, qui prennent la même couleur que le mur, ou en finition bois pour s'intégrer dans un habillage mural.",
+      },
+      {
+        q: "À quel moment du chantier faut-il prévoir une porte invisible ?",
+        a: "Idéalement avant les finitions des murs, pour prévoir les dimensions de l’ouverture et l’alignement du chambranle.",
+      },
       FAQ_MATERIAUX,
       FAQ_DELAIS,
       FAQ_DEVIS,
@@ -234,7 +253,7 @@ export const SEO_PAGES: SeoPage[] = [
     galleryKeywords: ["invisible", "porte"],
     quoteProduct: "Portes",
     remarketingId: "portes-interieures",
-    related: ["portes-invisibles", "portes-entree", "placards", "menuiserie-bois-casablanca"],
+    related: ["portes-entree", "placards", "cuisines", "menuiserie-bois-casablanca"],
   },
   {
     slug: "placards",
@@ -251,6 +270,15 @@ export const SEO_PAGES: SeoPage[] = [
     ],
     image: { src: "/uploads/pl-hero.jpg", alt: "Placard sol-plafond effet habillage mural" },
     sections: [
+      {
+        h2: "Les formats que nous réalisons",
+        bullets: [
+          "Dressing walk-in : une pièce dédiée, avec îlot central si l'espace le permet",
+          "Placard dressing pleine hauteur dans une chambre",
+          "Dressing ouvert, sans portes, pour une chambre parentale",
+          "Éclairage LED intégré sur demande",
+        ],
+      },
       {
         h2: "Cinq types de façades",
         paras: ["Les portes vitrées à cadre aluminium sont fabriquées sur mesure dans notre atelier."],
@@ -289,6 +317,10 @@ export const SEO_PAGES: SeoPage[] = [
     ],
     faq: [
       {
+        q: "Peut-on intégrer un éclairage dans le dressing ?",
+        a: "Oui. Nous intégrons des éclairages LED dans les étagères, les penderies ou les montants, prévus dès les plans pour que les câbles soient invisibles.",
+      },
+      {
         q: "Quelle différence entre un placard et un dressing ?",
         a: "Un placard est fermé par des portes, souvent pleine hauteur dans une chambre ou un couloir. Un dressing peut être ouvert ou fermé, dans une pièce dédiée ou intégré à la chambre. Nous adaptons le format à la surface disponible.",
       },
@@ -300,7 +332,7 @@ export const SEO_PAGES: SeoPage[] = [
     galleryKeywords: ["placard", "dressing"],
     quoteProduct: "Placards",
     remarketingId: "placards-dressings",
-    related: ["dressings", "cuisines", "portes-interieures", "menuiserie-bois-casablanca"],
+    related: ["cuisines", "portes-interieures", "portes-entree", "menuiserie-bois-casablanca"],
   },
   {
     slug: "cuisines",
@@ -371,7 +403,7 @@ export const SEO_PAGES: SeoPage[] = [
     galleryKeywords: ["cuisine", "kitchen"],
     quoteProduct: "Cuisines",
     remarketingId: "cuisines",
-    related: ["placards", "dressings", "portes-interieures", "menuiserie-bois-casablanca"],
+    related: ["placards", "portes-interieures", "portes-entree", "menuiserie-bois-casablanca"],
   },
   // ═══════════ PAGE PILIER ═══════════
   {
@@ -430,153 +462,13 @@ export const SEO_PAGES: SeoPage[] = [
     ],
     faq: [FAQ_CLE_EN_MAIN, FAQ_PLANS, FAQ_MATERIAUX, FAQ_DELAIS, FAQ_ZONES, FAQ_DEVIS],
     galleryKeywords: [],
-    related: ["portes-invisibles", "portes-pivot", "dressings", "cuisines", "plafonds-bois", ...CTA_ZONE_LINKS],
+    related: ["portes-interieures", "portes-entree", "placards", "cuisines", "plafonds-bois", ...CTA_ZONE_LINKS],
   },
 
   // ═══════════ THÈMES ═══════════
-  {
-    slug: "portes-invisibles",
-    quoteProduct: "Portes",
-    kind: "theme",
-    navLabel: "Portes invisibles",
-    title: "Portes Invisibles sur Mesure à Casablanca | Hismar Menuiserie",
-    description:
-      "Portes invisibles en bois sur mesure à Casablanca : vantail à fleur du chambranle, paumelles invisibles et option isolation.",
-    eyebrow: "PORTES INVISIBLES · SUR MESURE",
-    h1: "Portes invisibles sur mesure",
-    intro: [
-      "Fermée, la porte invisible présente un vantail et un chambranle en bois dans le même plan. Les paumelles sont encastrées et la serrure magnétique est au choix du client.",
-      "Nous fabriquons ces portes sur mesure dans notre atelier à Casablanca. Les vantaux sont pressés sur notre presse hydraulique italienne ORMA.",
-    ],
-    image: { src: "/uploads/pi-hero.jpg", alt: "Mur en bois avec portes invisibles affleurantes Hismar" },
-    sections: [
-      {
-        h2: "Pourquoi choisir une porte invisible ?",
-        bullets: [
-          "Vantail à fleur du chambranle lorsque la porte est fermée",
-          "Intégration possible dans un habillage mural en bois",
-          "Idéale pour dissimuler un dressing, une buanderie, un bureau ou des toilettes",
-          "Finitions selon le modèle : bois massif, placage naturel ou laque",
-        ],
-      },
-      {
-        h2: "Option isolation",
-        paras: [
-          "Laine de verre à l’intérieur du vantail et calfeutrement à la mousse polyuréthane entre le cadre et le faux-cadre.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Une porte invisible peut-elle être peinte comme le mur ?",
-        a: "Oui. Nous fabriquons des portes invisibles prêtes à peindre, qui prennent la même couleur que le mur, ou en finition bois pour s'intégrer dans un habillage mural.",
-      },
-      {
-        q: "À quel moment du chantier faut-il prévoir une porte invisible ?",
-        a: "Idéalement avant les finitions des murs, pour prévoir les dimensions de l’ouverture et l’alignement du chambranle.",
-      },
-      FAQ_MATERIAUX,
-      FAQ_DEVIS,
-    ],
-    galleryKeywords: ["invisible"],
-    related: ["cuisines", "portes-pivot", "portes-interieures", "dressings", "menuiserie-bois-casablanca"],
-  },
-  {
-    slug: "portes-pivot",
-    quoteProduct: "Portes",
-    kind: "theme",
-    navLabel: "Portes pivot",
-    title: "Porte Pivot en Bois sur Mesure à Casablanca | Hismar Menuiserie",
-    description:
-      "Portes d’entrée pivotantes sur mesure à Casablanca, avec encadrement en fer intégré au vantail et finitions au choix sur les deux faces.",
-    eyebrow: "PORTES PIVOT · BOIS SUR MESURE",
-    h1: "Porte pivot en bois sur mesure",
-    intro: [
-      "La porte d’entrée pivotante tourne sur un axe décalé. Une version pleine hauteur est possible selon la configuration de l’entrée.",
-      "Nous fabriquons nos portes pivotantes sur mesure à Casablanca. Le vantail intègre un encadrement en fer et passe sous notre presse hydraulique italienne ORMA.",
-    ],
-    image: { src: "/uploads/pe-hero.jpg", alt: "Grande porte pivot en bois ouverte sur une villa" },
-    sections: [
-      {
-        h2: "Finitions et quincaillerie",
-        bullets: [
-          "Face extérieure : bois massif avec vernis marin italien, HPL compact extérieur ou composite",
-          "Face intérieure : bois massif ou placage naturel",
-          "Pivots d’une capacité de 600 kg ou 1 tonne, selon les dimensions et le poids du vantail",
-          "Serrure de sécurité à 3 points au choix du client",
-        ],
-      },
-      {
-        h2: "Conçue pour votre ouverture",
-        paras: [
-          "Une porte pivot se dessine avec la maison : dimensions de la baie, position de l'axe, sens d'ouverture, seuil et finition du sol. Nous prenons les mesures sur place et validons ces détails avec vous avant la fabrication.",
-          "Le mécanisme pivot et la quincaillerie sont choisis en fonction du poids et de la taille du vantail, pour une ouverture régulière dans le temps.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Quelle est la différence entre une porte pivot et une porte classique ?",
-        a: "Une porte classique tourne sur des charnières fixées sur le côté. Une porte pivot tourne sur un axe fixé au sol et en haut, généralement décalé du bord. Cela permet des portes beaucoup plus grandes et plus lourdes, avec une ouverture fluide.",
-      },
-      {
-        q: "Une porte pivot peut-elle servir de porte d'entrée ?",
-        a: "Oui, c'est son usage le plus courant dans les villas. Nous la dimensionnons pour votre baie et choisissons un mécanisme adapté à son poids.",
-      },
-      FAQ_DELAIS,
-      FAQ_DEVIS,
-    ],
-    galleryKeywords: ["pivot", "entrée", "entree"],
-    related: ["portes-entree", "portes-invisibles", "cuisines", "menuiserie-bois-casablanca"],
-  },
-  {
-    slug: "dressings",
-    quoteProduct: "Placards",
-    kind: "theme",
-    navLabel: "Dressings sur mesure",
-    title: "Dressing sur Mesure à Casablanca | Hismar Menuiserie",
-    description:
-      "Dressings sur mesure à Casablanca : dressings pleine hauteur, walk-in, portes vitrées, éclairage LED intégré. Conçus et fabriqués par Hismar depuis 1968.",
-    eyebrow: "DRESSINGS · SUR MESURE",
-    h1: "Dressing sur mesure",
-    intro: [
-      "Un dressing sur mesure utilise chaque centimètre disponible, du sol au plafond, et s'organise autour de vos affaires : penderies, tiroirs, étagères, rangements pour chaussures et accessoires.",
-      "Hismar conçoit des dressings fermés, ouverts ou en walk-in, en noyer, en chêne ou en laque, avec portes vitrées et éclairage intégré si vous le souhaitez.",
-    ],
-    image: { src: "/uploads/pl-hero.jpg", alt: "Dressing walk-in sur mesure avec portes vitrées et éclairage" },
-    sections: [
-      {
-        h2: "Les formats que nous réalisons",
-        bullets: [
-          "Dressing walk-in : une pièce dédiée, avec îlot central si l'espace le permet",
-          "Placard dressing pleine hauteur dans une chambre",
-          "Dressing ouvert, sans portes, pour une chambre parentale",
-          "Portes vitrées à cadre aluminium fabriquées dans notre atelier, et éclairage LED sur demande",
-        ],
-      },
-      {
-        h2: "Un intérieur pensé pour durer",
-        paras: [
-          "L'aménagement intérieur est dessiné avec vous sur les plans 3D : hauteur des penderies, nombre de tiroirs, emplacement des étagères. La quincaillerie Blum est garantie 20 ans.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Peut-on intégrer un éclairage dans le dressing ?",
-        a: "Oui. Nous intégrons des éclairages LED dans les étagères, les penderies ou les montants, prévus dès les plans pour que les câbles soient invisibles.",
-      },
-      {
-        q: "Faut-il une pièce dédiée pour un dressing ?",
-        a: "Non. Un dressing peut être une pièce à part (walk-in) ou un placard pleine hauteur dans la chambre. Nous adaptons le format à la surface disponible.",
-      },
-      FAQ_PLANS,
-      FAQ_MATERIAUX,
-      FAQ_DEVIS,
-    ],
-    galleryKeywords: ["dressing", "placard"],
-    related: ["placards", "portes-invisibles", "cuisines", "menuiserie-bois-casablanca"],
-  },
+
+
+
   {
     slug: "habillage-mural",
     kind: "theme",
@@ -622,7 +514,7 @@ export const SEO_PAGES: SeoPage[] = [
       FAQ_DEVIS,
     ],
     galleryKeywords: ["habillage", "claustra", "bardage", "mural", "boiserie"],
-    related: ["portes-invisibles", "plafonds-bois", "dressings", "menuiserie-bois-casablanca"],
+    related: ["portes-interieures", "plafonds-bois", "placards", "menuiserie-bois-casablanca"],
   },  {
     slug: "plafonds-bois",
     kind: "theme",
@@ -665,7 +557,7 @@ export const SEO_PAGES: SeoPage[] = [
       FAQ_DEVIS,
     ],
     galleryKeywords: ["plafond"],
-    related: ["cuisines", "portes-invisibles", "menuiserie-bois-casablanca"],
+    related: ["cuisines", "portes-interieures", "menuiserie-bois-casablanca"],
   },
 
   // ═══════════ VILLES ═══════════
