@@ -1,0 +1,47 @@
+.hero {
+  display: grid;
+  gap: 32px;
+  padding-block: clamp(40px, 6vw, 72px);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.photos figure {
+  margin: 0;
+}
+
+.photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.photos figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.videoSection video {
+  width: min(100%, 340px);
+  border-radius: 8px;
+  background: var(--night);
+}
+
+@media (min-width: 850px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+  }
+
+  .videoSection {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}

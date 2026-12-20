@@ -1,4 +1,5 @@
 import type { QuoteProduct } from "@/app/accueil-v2/LeadForm";
+import { DRESSING_DAR_BOUAZZA } from "./dressing-dar-bouazza";
 
 // Pages de référencement (thèmes + villes).
 // Règles de rédaction : uniquement des faits Hismar vérifiables, pas de prix ni de promesse chiffrée inventée,
@@ -78,6 +79,7 @@ function ville(opts: {
   titreNom?: string;
   /** autres mots pour retrouver les réalisations de la zone */
   motsGalerie?: string[];
+  realisation?: string;
   image: { src: string; alt: string };
   intro: string[];
   contexte: Section;
@@ -119,6 +121,7 @@ function ville(opts: {
     faq: [opts.faqLocale, FAQ_PLANS, FAQ_DELAIS, FAQ_MATERIAUX, FAQ_DEVIS],
     galleryKeywords: [nom, ...(opts.motsGalerie ?? [])],
     related: [
+      ...(opts.realisation ? [opts.realisation] : []),
       ...ZONES_VILLAS.filter((z) => z !== opts.slug),
       "portes-interieures",
       "placards",
@@ -272,9 +275,9 @@ export const SEO_PAGES: SeoPage[] = [
     slug: "placards",
     kind: "theme",
     navLabel: "Placards & dressings",
-    title: "Placards et Dressings sur Mesure à Casablanca | Hismar Menuiserie",
+    title: "Placards et Dressings sur Mesure | Hismar Menuiserie",
     description:
-      "Placards et dressings sur mesure à Casablanca. Cinq façades au choix, MDF européen certifié E1, quincaillerie Blum garantie 20 ans, plans 2D et 3D offerts.",
+      "Placards et dressings sur mesure pour villas. Cinq façades au choix, MDF européen certifié E1, quincaillerie Blum garantie 20 ans, plans 2D et 3D offerts.",
     eyebrow: "PLACARDS & DRESSINGS · SUR MESURE",
     h1: "Placards et dressings sur mesure",
     intro: [
@@ -345,7 +348,7 @@ export const SEO_PAGES: SeoPage[] = [
     galleryKeywords: ["placard", "dressing"],
     quoteProduct: "Placards",
     remarketingId: "placards-dressings",
-    related: ["cuisines", "portes-interieures", "portes-entree", "menuiserie-bois-casablanca"],
+    related: [DRESSING_DAR_BOUAZZA.href, "cuisines", "portes-interieures", "portes-entree", "menuiserie-bois-casablanca"],
   },
   {
     slug: "cuisines",
@@ -579,6 +582,7 @@ export const SEO_PAGES: SeoPage[] = [
     nom: "Dar Bouazza",
     titreNom: "Dar Bouazza et Tamaris",
     motsGalerie: ["tamaris"],
+    realisation: DRESSING_DAR_BOUAZZA.href,
     image: { src: "/uploads/pe-hero.jpg", alt: "Villa avec grande porte pivot en bois" },
     intro: [
       "Dar Bouazza et Tamaris, sur la côte au sud-ouest de Casablanca, comptent de nombreuses villas récentes et en construction. Hismar y réalise la menuiserie bois sur mesure : portes, placards, dressings et cuisines.",
@@ -687,6 +691,7 @@ export const SEO_PAGE_BY_SLUG = Object.fromEntries(SEO_PAGES.map((p) => [p.slug,
 
 // Pages produits existantes (ancien design, gardées pour le remarketing Google Ads)
 export function labelFor(ref: string): string {
+  if (ref === DRESSING_DAR_BOUAZZA.href) return DRESSING_DAR_BOUAZZA.title;
   return SEO_PAGE_BY_SLUG[ref]?.navLabel ?? ref;
 }
 export function hrefFor(ref: string): string {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DRESSING_DAR_BOUAZZA } from "@/content/dressing-dar-bouazza";
 import { getRealizationsData, getCategoriesData } from "@/lib/api";
 import { garamond, lato } from "../accueil-v2/fonts";
 import { SiteHeader, SiteFooter, WHATSAPP } from "../accueil-v2/SiteChrome";
@@ -62,6 +63,9 @@ export default async function RealisationsPage() {
 
         <section>
           <div className={`${styles.wrap} ${styles.block}`}>
+            <div className={styles.relatedLinks}>
+              <Link href={DRESSING_DAR_BOUAZZA.href}>{DRESSING_DAR_BOUAZZA.title}</Link>
+            </div>
             {projets.length > 0 ? (
               <RealisationsGrid projets={projets} categories={categories} />
             ) : (
