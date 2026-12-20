@@ -61,28 +61,22 @@ export const Cuisines2Section: React.FC = () => {
         <FeatureCardWithImage
           imageId="cu-blum"
           imageLabel="PHOTO — QUINCAILLERIE BLUM / TIROIR CUISINE"
-          title="Protection &amp; quincaillerie"
+          title="Socle, chants et quincaillerie"
           description={
             <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "9px" }}>
               <div style={{ display: "flex", gap: "10px", alignItems: "baseline" }}>
                 <span style={{ color: "var(--gold)", flexShrink: 0 }}>—</span>
                 <span style={{ fontSize: "15px" }}>
-                  Quincaillerie Blum — silencieuse, garantie 20 ans
+                  Quincaillerie Blum garantie 20 ans
                 </span>
               </div>
               <div style={{ display: "flex", gap: "10px", alignItems: "baseline" }}>
                 <span style={{ color: "var(--gold)", flexShrink: 0 }}>—</span>
-                <span style={{ fontSize: "15px" }}>Socle bois sapin traité contre l’eau</span>
+                <span style={{ fontSize: "15px" }}>Socle en bois de sapin non traité</span>
               </div>
               <div style={{ display: "flex", gap: "10px", alignItems: "baseline" }}>
                 <span style={{ color: "var(--gold)", flexShrink: 0 }}>—</span>
-                <span style={{ fontSize: "15px" }}>Bords MDF avec profilé PVC</span>
-              </div>
-              <div style={{ display: "flex", gap: "10px", alignItems: "baseline" }}>
-                <span style={{ color: "var(--gold)", flexShrink: 0 }}>—</span>
-                <span style={{ fontSize: "15px" }}>
-                  Traitement exclusif Hismar anti-humidité
-                </span>
+                <span style={{ fontSize: "15px" }}>Chants PVC plaqués sur les panneaux MDF avec notre plaqueuse automatique SCM</span>
               </div>
             </div>
           }
@@ -96,9 +90,7 @@ export const Cuisines2Section: React.FC = () => {
           <div>
             <span className="eyebrow">Machines SCM italiennes</span>
             <p style={{ marginTop: "10px", fontSize: "15.6px", lineHeight: "1.74" }}>
-              Scie panneau and robot bande de chant SCM, Italie — précision millimétrique sur
-              chaque pièce. Placages and chants collés à très haute chaleur and pression :
-              liaison permanente, zéro décollement.
+              Les chants PVC sont collés en atelier à 190 °C sur notre plaqueuse automatique SCM.
             </p>
             <ImageSlot
               id="cu-scm"

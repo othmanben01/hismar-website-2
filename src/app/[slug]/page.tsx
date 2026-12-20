@@ -6,6 +6,8 @@ import { getRealizationsData } from "@/lib/api";
 import { SEO_PAGES, SEO_PAGE_BY_SLUG, labelFor, hrefFor, type SeoPage } from "@/content/seo-pages";
 import { garamond, lato } from "../accueil-v2/fonts";
 import { SiteHeader, SiteFooter, WHATSAPP } from "../accueil-v2/SiteChrome";
+import { LeadForm } from "../accueil-v2/LeadForm";
+import { DynamicRemarketing } from "@/components/UI";
 import styles from "../accueil-v2/accueil-v2.module.css";
 
 // Pages thèmes et villes (contenu dans src/content/seo-pages.ts)
@@ -56,8 +58,8 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
   const projets = await projetsPour(page);
   const menu = [
     { href: "/#produits", label: "Produits" },
-    { href: "/#realisations", label: "Réalisations" },
-    { href: "/#devis", label: "Devis gratuit" },
+    ...(projets.length ? [{ href: "#realisations", label: "Réalisations" }] : []),
+    { href: "#devis", label: "Devis gratuit" },
   ];
 
   const jsonLd = [
@@ -82,6 +84,7 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
 
   return (
     <div className={`${garamond.variable} ${lato.variable} ${styles.page}`}>
+      {page.slug === "cuisines" && <DynamicRemarketing itemId="cuisines" />}
       <SiteHeader menu={menu} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
@@ -99,7 +102,7 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
                 <p key={i} className={styles.lede}>{p}</p>
               ))}
               <div className={styles.actions}>
-                <Link href="/#devis" className={styles.btnPrimary}>Demander un devis gratuit</Link>
+                <a href="#devis" className={styles.btnPrimary}>Demander un devis gratuit</a>
                 <a href={WHATSAPP} className={styles.btnOutline}>Écrire sur WhatsApp</a>
               </div>
             </div>
@@ -134,6 +137,18 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
                     ))}
                   </ol>
                 )}
+                {s.images && (
+                  <div className={styles.productSamples}>
+                    {s.images.map(({ src, label }) => (
+                      <figure key={src}>
+                        <div className={styles.productSampleImage}>
+                          <Image src={src} alt={label} fill sizes="(max-width: 700px) 44vw, 180px" className={styles.cover} />
+                        </div>
+                        <figcaption>{label}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
                 {s.bullets && !s.ordered && (
                   <ul className={styles.bullets}>
                     {s.bullets.map((b) => (
@@ -148,7 +163,7 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
 
         {/* RÉALISATIONS LIÉES */}
         {projets.length > 0 && (
-          <section className={styles.cream}>
+          <section id="realisations" className={styles.cream}>
             <div className={`${styles.wrap} ${styles.block}`}>
               <p className={styles.eyebrow}>RÉALISATIONS</p>
               <h2 className={styles.h2}>Quelques projets</h2>
@@ -188,7 +203,7 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        {/* LIENS + APPEL À L'ACTION */}
+        {/* LIENS ASSOCIÉS */}
         <section className={styles.cream}>
           <div className={`${styles.wrap} ${styles.blockSm}`}>
             <div className={styles.proseBlock}>
@@ -199,14 +214,15 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
                 ))}
               </div>
             </div>
-            <div className={styles.ctaBand}>
-              <h2 className={styles.h2}>Parlons de votre villa</h2>
-              <p className={styles.text}>Plans 2D &amp; 3D offerts · Réponse sous 48 h</p>
-              <div className={styles.actions}>
-                <Link href="/#devis" className={styles.btnPrimary}>Demander un devis gratuit</Link>
-                <a href={WHATSAPP} className={styles.btnOutline}>Écrire sur WhatsApp</a>
-              </div>
+          </div>
+        </section>
+        <section id="devis" aria-labelledby="titre-devis">
+          <div className={`${styles.wrap} ${styles.devis}`}>
+            <div className={styles.devisText}>
+              <h2 id="titre-devis" className={styles.h2}>Demander un devis</h2>
+              <p className={styles.lede}>Décrivez votre projet pour que notre équipe puisse vous recontacter.</p>
             </div>
+            <LeadForm initialProduct={page.quoteProduct} />
           </div>
         </section>
       </main>

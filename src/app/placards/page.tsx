@@ -18,7 +18,7 @@ import { getRealizationsData, getCategoriesData } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "Placards & Dressings sur Mesure — Hismar Menuiserie Casablanca",
-  description: "Placards et dressings sur mesure, modulaires et parfaitement intégrés. L'optimisation de vos espaces à la milliseconde près, avec quincaillerie Blum.",
+  description: "Placards et dressings sur mesure à Casablanca. Façades personnalisables et quincaillerie Blum garantie 20 ans.",
 };
 
 export default async function PlacardsPage() {
@@ -48,7 +48,7 @@ export default async function PlacardsPage() {
         {/* Process & Contact */}
         <ProcessusSection />
         <CertificationsSection />
-        <ContactSection />
+        <ContactSection initialProduct="Placards" />
       </div>
 
       <FloatingControl />

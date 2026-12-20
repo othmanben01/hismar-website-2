@@ -41,9 +41,8 @@ export const PortesInterieures2Section: React.FC = () => {
         <FeatureCardWithImage
           imageId="pi-humidite"
           imageLabel="PHOTO — PORTE SUR MESURE VUE PROFIL"
-          title="100% bois naturel"
-          description="Portes résistantes à l’humidité, fabriquées en bois massif naturel. Aucune
-            déformation dans le temps — même en salle de bain ou en couloir exposé."
+          title="Porte intérieure battante"
+          description="Fabriquée sur mesure à Casablanca, avec pressage sur notre presse hydraulique italienne ORMA. Finition bois, placage naturel ou laque selon le modèle."
           imageHeight="260px"
         />
       </div>

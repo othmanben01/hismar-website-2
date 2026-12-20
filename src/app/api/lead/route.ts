@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-// Reçoit le formulaire de /accueil-v2 : e-mail via Gmail (nodemailer) + lead dans le CRM.
+// Reçoit le formulaire de devis du site : e-mail via Gmail (nodemailer) + lead dans le CRM.
 // Variables d'environnement (côté serveur uniquement) :
 //   GMAIL_USER          adresse Gmail qui envoie (ex. hismar.menuiserie.1968@gmail.com)
 //   GMAIL_APP_PASSWORD  mot de passe d'application Google (16 caractères)
@@ -50,6 +50,7 @@ export async function POST(req: NextRequest) {
   }
 
   const full_name = clean(body.full_name, 100);
+  const description = clean(body.description, 1200);
   const phone_number = clean(body.phone_number, 30);
   const construction_state = pick(body.construction_state, LISTS.construction_state);
   const construction_type = pick(body.construction_type, LISTS.construction_type);
@@ -81,6 +82,7 @@ export async function POST(req: NextRequest) {
     city,
     surface,
     start_delay,
+    description,
     lead_score,
     source: "site_accueil_v2",
     date_added: frenchDate(new Date()),
@@ -99,6 +101,7 @@ export async function POST(req: NextRequest) {
     `Ville : ${city}`,
     `Surface : ${surface || "-"}`,
     `Démarrage : ${start_delay || "-"}`,
+    ...(description ? [`Projet : ${description}`] : []),
     "",
     `Score : ${lead_score}/4`,
     `Source : ${lead.source}`,
@@ -143,6 +146,7 @@ export async function POST(req: NextRequest) {
           `Ville : ${city}`,
           `Surface : ${surface || "-"}`,
           `Démarrage : ${start_delay || "-"}`,
+        ...(description ? [`Projet : ${description}`] : []),
           `Score : ${lead_score}/4`,
           `Page : ${lead.source}`,
         ].join(" | "),

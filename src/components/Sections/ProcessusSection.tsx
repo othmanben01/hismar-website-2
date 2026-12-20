@@ -16,8 +16,8 @@ const TIMELINE_STEPS: TimelineStep[] = [
   },
   {
     number: 3,
-    title: "Conception 2D & 3D offerte",
-    description: "Visualisez chaque pièce avant fabrication.",
+    title: "Validation du projet",
+    description: "Dimensions, matériaux et finitions validés avant fabrication.",
   },
   {
     number: 4,

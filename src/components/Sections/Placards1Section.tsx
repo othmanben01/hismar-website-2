@@ -42,7 +42,7 @@ export const Placards1Section: React.FC = () => {
               maxWidth: "420px",
             }}
           >
-            Placards sur mesure — 5 façades, 8 configurations, zéro compromis.
+            Placards et dressings sur mesure
           </h2>
           <p
             style={{
@@ -53,8 +53,7 @@ export const Placards1Section: React.FC = () => {
               maxWidth: "370px",
             }}
           >
-            MDF européen certifié, quincaillerie Blum garantie 20 ans, traitement exclusif
-            anti-humidité Hismar. Machines SCM italiennes — précision millimétrique.
+            Placards pleine hauteur, dressings ouverts ou fermés, avec penderies, étagères et tiroirs selon vos besoins.
           </p>
 
           <CategoryHeroCTAs />
@@ -79,7 +78,7 @@ export const Placards1Section: React.FC = () => {
           images={[
             { id: "pl-fac-1", label: "MDF MÉLAMINÉ", caption: "MDF MÉLAMINÉ" },
             { id: "pl-fac-2", label: "HDF LAQUÉ", caption: "HDF LAQUÉ" },
-            { id: "pl-fac-3", label: "VERRE ALUMINIUM", caption: "VERRE ALU" },
+            { id: "pl-fac-3", label: "VERRE AVEC CADRE ALUMINIUM", caption: "VERRE ET ALUMINIUM" },
             { id: "pl-fac-4", label: "PLACAGE NATUREL", caption: "PLACAGE NAT." },
             { id: "pl-fac-5", label: "ROTIN", caption: "ROTIN" },
           ]}
@@ -94,14 +93,14 @@ export const Placards1Section: React.FC = () => {
         <TextFeaturesGrid
           features={[
             {
-              title: "Traitement anti-humidité exclusif",
+              title: "Socle et chants",
               description:
-                "Socle bois sapin traité, bords MDF avec profilé PVC, traitement exclusif Hismar — protection totale contre l’eau. Idéal pour dressings, salles de bain and espaces humides.",
+                "Socle en bois de sapin non traité. Chants PVC plaqués sur les panneaux MDF avec notre plaqueuse automatique SCM.",
             },
             {
-              title: "Machines SCM italiennes",
+              title: "Portes vitrées",
               description:
-                "Scie panneau and robot bande de chant SCM, Italie — précision millimétrique sur chaque pièce. Répétabilité industrielle, finitions irréprochables.",
+                "Portes vitrées à cadre aluminium fabriquées sur mesure dans notre atelier.",
             },
           ]}
         />

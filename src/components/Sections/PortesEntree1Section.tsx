@@ -42,7 +42,7 @@ export const PortesEntree1Section: React.FC = () => {
               maxWidth: "400px",
             }}
           >
-            La porte d’entrée qui impressionne. Pour toujours.
+            Portes d’entrée en bois sur mesure
           </h2>
           <p
             style={{
@@ -53,16 +53,15 @@ export const PortesEntree1Section: React.FC = () => {
               maxWidth: "380px",
             }}
           >
-            Pivot sol-plafond, sans jointure. Traitement triple protection à l’italienne.
-            Quincaillerie allemande garantie 10 ans. Hismar — Casablanca depuis 1968.
+            Portes pivotantes et battantes fabriquées dans notre atelier à Casablanca.
+            Vantaux pressés sur notre presse hydraulique italienne ORMA.
           </p>
 
           <CategoryHeroCTAs />
 
           <FeatureHighlight
             title="Porte pivot sol-plafond"
-            description="Du sol au plafond, sans jointure. Un seul plan continu qui efface la limite entre
-              architecture et menuiserie — une présence monumentale dès l’entrée."
+            description="Version pleine hauteur selon la configuration de l’entrée. Face intérieure en bois massif ou en placage naturel."
           />
         </div>
         <ImageSlot
@@ -78,17 +77,17 @@ export const PortesEntree1Section: React.FC = () => {
           features={[
             {
               title: "Finition bois massif",
-              description: "Essence naturelle sélectionnée, veinure visible, texture d’exception.",
+              description: "Face extérieure en bois massif, finie au vernis marin italien.",
             },
             {
-              title: "HPL compact",
+              title: "HPL compact extérieur",
               description:
-                "Résistance extrême aux chocs et aux UV. Décors modernes, finitions mate ou satinée.",
+                "Option de finition pour la face extérieure de la porte pivotante.",
             },
             {
               title: "Composite",
               description:
-                "Légèreté et durabilité. Idéal pour les grandes dimensions et les formats pivots.",
+                "Option de finition pour la face extérieure de la porte pivotante.",
             },
           ]}
         />

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { garamond, lato } from "./fonts";
 import { SiteHeader, SiteFooter, WHATSAPP } from "./SiteChrome";
 import { getRealizationsData, getCategoriesData } from "@/lib/api";
@@ -42,10 +43,10 @@ const LOCAL_BUSINESS = {
 
 
 const PRODUITS = [
-  { titre: "Portes d'entrée", texte: "Pivot ou battante, une entrée qui marque.", img: "/uploads/pe-hero.jpg" },
-  { titre: "Portes intérieures", texte: "Classiques ou invisibles, affleurantes au mur.", img: "/uploads/pi-hero.jpg" },
-  { titre: "Placards & dressings", texte: "Pleine hauteur, quincaillerie Blum.", img: "/uploads/pl-hero.jpg" },
-  { titre: "Cuisines", texte: "Îlots et façades bois, pensés au millimètre.", img: "/uploads/cu-hero.jpg" },
+  { href: "/portes-entree", titre: "Portes d'entrée", texte: "Pivot ou battante, une entrée qui marque.", img: "/uploads/pe-hero.jpg" },
+  { href: "/portes-interieures", titre: "Portes intérieures", texte: "Portes classiques ou invisibles, à fleur du chambranle.", img: "/uploads/pi-hero.jpg" },
+  { href: "/placards", titre: "Placards & dressings", texte: "Pleine hauteur, quincaillerie Blum.", img: "/uploads/pl-hero.jpg" },
+  { href: "/cuisines", titre: "Cuisines", texte: "Caissons, façades et plans de travail au choix.", img: "/uploads/cu-hero.jpg" },
 ];
 
 
@@ -94,7 +95,7 @@ export async function HomeV2() {
               <a href="#devis" className={styles.btnPrimary}>Demander un devis gratuit</a>
               <a href={hasProjets ? "#realisations" : "#produits"} className={styles.btnOutline}>Découvrez nos réalisations</a>
             </div>
-            <p className={styles.small}>Plans 2D &amp; 3D offerts · Réponse sous 48 h</p>
+            <p className={styles.small}>Devis sur mesure · Réponse sous 48 h</p>
           </div>
           <div className={styles.heroImg}>
             <HeroMedia poster={heroPoster} video={heroVideo} />
@@ -109,13 +110,13 @@ export async function HomeV2() {
           <h2 className={styles.h2}>Menuiserie bois : tout le bois de votre villa, d&apos;un seul atelier.</h2>
           <div className={styles.grid4}>
             {PRODUITS.map((p) => (
-              <a key={p.titre} href="#devis" className={styles.card}>
+              <Link key={p.href} href={p.href} className={styles.card}>
                 <div className={styles.cardImg}>
                   <Image src={p.img} alt={p.titre} fill sizes="(min-width: 701px) 280px, 72vw" className={styles.cover} />
                 </div>
                 <h3 className={styles.h3}>{p.titre}</h3>
                 <p className={styles.text}>{p.texte}</p>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -134,7 +135,7 @@ export async function HomeV2() {
           </div>
           <div className={styles.stat}>
             <span className={styles.statNum}>3D</span>
-            <p className={styles.text}>Plans 2D et 3D offerts : vous voyez votre projet avant la fabrication.</p>
+            <p className={styles.text}>Plans 2D et 3D offerts pour les cuisines, placards et dressings.</p>
           </div>
         </div>
       </section>
@@ -157,7 +158,7 @@ export async function HomeV2() {
           <div className={styles.grid3}>
             {[
               ["1", "Vous nous contactez", "Formulaire ou WhatsApp, en 1 minute."],
-              ["2", "Plan 3D et devis", "Visite, prise de mesures et plan offert."],
+              ["2", "Prise de mesures et devis", "Visite et validation des dimensions et finitions."],
               ["3", "Fabrication et pose", "Dans notre atelier, posé par nos équipes."],
             ].map(([n, t, d]) => (
               <div key={n} className={styles.step}>

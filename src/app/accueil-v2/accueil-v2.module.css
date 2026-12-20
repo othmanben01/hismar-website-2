@@ -25,6 +25,10 @@
 .page a:hover { color: var(--brown-dark); }
 .page h1, .page h2, .page h3, .page p { margin: 0; }
 .page section { scroll-margin-top: 64px; }
+.productSamples { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; margin: 20px 0; }
+.productSamples figure { margin: 0; }
+.productSampleImage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: var(--cream); }
+.productSamples figcaption { margin-top: 6px; font-size: 13px; }
 
 .wrap { max-width: 1200px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 .cream { background: var(--cream); }
@@ -53,8 +57,8 @@
   transition: background-color .2s, color .2s;
   -webkit-tap-highlight-color: transparent;
 }
-.page .btnPrimary { background: var(--brown); color: var(--white); border: 0; }
-.page .btnPrimary:hover { background: var(--brown-dark); color: var(--white); }
+.page .btnPrimary, .formCard .btnPrimary { background: var(--brown); color: var(--white); border: 0; }
+.page .btnPrimary:hover, .formCard .btnPrimary:hover { background: var(--brown-dark); color: var(--white); }
 .page .btnOutline { border: 1.5px solid var(--brown); color: var(--brown); }
 .page .btnOutline:hover { background: var(--brown); color: var(--white); }
 .page .btnSmall { background: var(--brown); color: var(--white); min-height: 44px; padding: 0 18px; font-size: 14px; }
@@ -146,6 +150,10 @@
 .devisImg { display: none; position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; }
 
 .formCard {
+  --white: #ffffff;
+  --brown: #704b30;
+  --brown-dark: #5c3820;
+  --text: #5c4a3a;
   background: var(--cream); border: 1px solid var(--border); border-radius: 10px;
   padding: 20px; display: flex; flex-direction: column; gap: 22px;
   box-shadow: 0 10px 30px rgba(112, 75, 48, .10);
@@ -171,6 +179,9 @@
 .chipOn, .chipOn:hover { border-color: var(--brown); background: var(--brown); color: var(--white); }
 .error { font-size: 14px; font-weight: 700; color: var(--brown-dark); }
 .formCard .small { text-align: center; }
+.formCard textarea { height: auto; min-height: 100px; padding: 10px 14px; resize: vertical; }
+.formCard button:disabled { opacity: .7; cursor: wait; }
+.formCard .btnOutline { margin-top: 8px; }
 
 /* ── Pied de page ── */
 .footer { background: var(--cream); border-top: 1px solid var(--border); }

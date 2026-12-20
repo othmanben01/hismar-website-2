@@ -42,9 +42,7 @@ export const PortesInterieures1Section: React.FC = () => {
               maxWidth: "420px",
             }}
           >
-            Une porte qu’on ne voit pas.
-            <br />
-            Un espace qu’on ressent.
+            Portes intérieures en bois sur mesure
           </h2>
           <p
             style={{
@@ -55,17 +53,15 @@ export const PortesInterieures1Section: React.FC = () => {
               maxWidth: "370px",
             }}
           >
-            Portes invisibles, zéro hardware visible. Triple isolation acoustique. Placage 1
-            <sup style={{ fontSize: ".75em" }}>er</sup> choix mondial. 5 essences premium :
-            eucalyptus, noyer, Dibetou, Iroko, chêne.
+            Portes battantes classiques et portes invisibles fabriquées à Casablanca.
+            Sur la porte invisible, le vantail et le chambranle sont dans le même plan lorsque la porte est fermée.
           </p>
 
           <CategoryHeroCTAs />
 
           <FeatureHighlight
             title="Fabrication de précision"
-            description="Machines italiennes — presse hydraulique, robot bande de chant. Placages et chants
-              collés à très haute chaleur et pression : liaison permanente, zéro décollement."
+            description="Vantaux pressés sur notre presse hydraulique italienne ORMA. Finitions selon le modèle : bois massif, placage naturel ou laque."
           />
         </div>
         <ImageSlot
@@ -81,30 +77,16 @@ export const PortesInterieures1Section: React.FC = () => {
           <TextFeaturesGrid
             features={[
               {
-                title: "Triple isolation acoustique",
-                description: (
-                  <>
-                    Chaque porte intègre trois couches d’isolation :{" "}
-                    <strong style={{ color: "rgba(249,248,246,.85)", fontWeight: 400 }}>bois</strong>
-                    ,{" "}
-                    <strong style={{ color: "rgba(249,248,246,.85)", fontWeight: 400 }}>
-                      laine de verre
-                    </strong>{" "}
-                    et{" "}
-                    <strong style={{ color: "rgba(249,248,246,.85)", fontWeight: 400 }}>
-                      mousse polyuréthane
-                    </strong>
-                    . Confort acoustique garanti entre chaque espace.
-                  </>
-                ),
+                title: "Option isolation",
+                description:
+                  "Laine de verre à l’intérieur du vantail et calfeutrement à la mousse polyuréthane entre le cadre et le faux-cadre.",
               },
               {
-                title: "Quincaillerie invisible",
+                title: "Quincaillerie de la porte invisible",
                 description: null,
                 list: [
-                  "Paumelles invisibles encastrées dans le bâti",
-                  "Serrures magnétiques — fermeture silencieuse",
-                  "Canons sécuritaires — zéro hardware visible",
+                  "Paumelles invisibles encastrées",
+                  "Serrure magnétique au choix du client",
                 ],
               },
             ]}
@@ -114,7 +96,7 @@ export const PortesInterieures1Section: React.FC = () => {
 
       <div className={styles.bodyPad} style={{ marginTop: "30px" }}>
         <SectionDivider marginBottom="22px" />
-        <span className="eyebrow">5 Essences premium au choix</span>
+        <span className="eyebrow">5 essences de placage au choix</span>
         <ImageFeaturesGrid
           images={[
             { id: "pi-bois-1", label: "EUCALYPTUS", caption: "EUCALYPTUS" },

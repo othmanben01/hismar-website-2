@@ -1,9 +1,17 @@
+import type { QuoteProduct } from "@/app/accueil-v2/LeadForm";
+
 // Pages de référencement (thèmes + villes).
 // Règles de rédaction : uniquement des faits Hismar vérifiables, pas de prix ni de promesse chiffrée inventée,
 // pas le mot « rénovation » (cible : villas neuves), ton sobre de la charte.
 
 export type Faq = { q: string; a: string };
-export type Section = { h2: string; paras?: string[]; bullets?: string[]; ordered?: boolean };
+export type Section = {
+  h2: string;
+  paras?: string[];
+  bullets?: string[];
+  ordered?: boolean;
+  images?: { src: string; label: string }[];
+};
 
 export type SeoPage = {
   slug: string;
@@ -19,13 +27,14 @@ export type SeoPage = {
   faq: Faq[];
   /** mots recherchés dans le titre / la catégorie des réalisations Kangaroo */
   galleryKeywords: string[];
+  quoteProduct?: QuoteProduct;
   related: string[]; // slugs (ou chemins existants commençant par "/")
 };
 
 // ── FAQ communes (reprises et adaptées selon les pages) ──
 const FAQ_PLANS: Faq = {
-  q: "Proposez-vous des plans avant la fabrication ?",
-  a: "Oui. Après la prise de mesures, nous préparons des plans 2D et 3D offerts. Vous validez chaque élément (dimensions, essences, finitions) avant que la fabrication ne commence dans notre atelier.",
+  q: "Pour quels projets proposez-vous des plans 2D et 3D ?",
+  a: "Les plans 2D et 3D sont offerts pour les cuisines, placards et dressings. Après la prise de mesures, vous validez leur aménagement et leurs finitions avant fabrication.",
 };
 const FAQ_MATERIAUX: Faq = {
   q: "Quels bois et matériaux utilisez-vous ?",
@@ -33,7 +42,7 @@ const FAQ_MATERIAUX: Faq = {
 };
 const FAQ_DELAIS: Faq = {
   q: "Quels sont les délais de réalisation ?",
-  a: "Ils dépendent de la taille du projet et du nombre d'ouvrages. Le délai de fabrication et de pose est indiqué dans votre devis, une fois les plans validés. Dans une villa en construction, le mieux est de nous contacter avant les finitions pour caler la pose sur votre planning de chantier.",
+  a: "Ils dépendent de la taille du projet et du nombre d'ouvrages. Le délai de fabrication et de pose est indiqué dans votre devis, après validation du projet. Dans une villa en construction, le mieux est de nous contacter avant les finitions pour caler la pose sur votre planning de chantier.",
 };
 const FAQ_DEVIS: Faq = {
   q: "Comment obtenir un devis ?",
@@ -45,7 +54,7 @@ const FAQ_ZONES: Faq = {
 };
 const FAQ_CLE_EN_MAIN: Faq = {
   q: "Que signifie « menuiserie clé en main » ?",
-  a: "Un seul interlocuteur pour toute la menuiserie bois de votre villa : portes, placards, dressings, cuisine, habillages. Nous prenons les mesures, dessinons les plans, fabriquons et posons. Vous évitez de coordonner plusieurs artisans et obtenez un ensemble cohérent, mêmes essences et mêmes finitions dans toute la maison.",
+  a: "Un seul interlocuteur pour toute la menuiserie bois de votre villa : portes, placards, dressings, cuisine, habillages. Nous prenons les mesures, validons les dimensions et les finitions avec vous, puis fabriquons et posons. Vous évitez de coordonner plusieurs artisans et obtenez un ensemble cohérent, mêmes essences et mêmes finitions dans toute la maison.",
 };
 
 const CTA_ZONE_LINKS = [
@@ -72,7 +81,7 @@ function ville(opts: {
     kind: "ville",
     navLabel: nom,
     title: `Menuiserie Bois sur Mesure à ${nom} | Hismar depuis 1968`,
-    description: `Menuiserie bois sur mesure à ${nom} : portes, placards, dressings et cuisines pour villas neuves. Fabriqué dans notre atelier de Casablanca, posé par nos équipes. Plans 3D offerts.`,
+    description: `Menuiserie bois sur mesure à ${nom} : portes, placards, dressings et cuisines pour villas neuves. Fabriqué dans notre atelier de Casablanca, posé par nos équipes.`,
     eyebrow: `MENUISERIE BOIS · ${nom.toUpperCase()}`,
     h1: `Menuiserie bois sur mesure à ${nom}`,
     intro: opts.intro,
@@ -83,7 +92,7 @@ function ville(opts: {
         h2: `Ce que nous réalisons à ${nom}`,
         bullets: [
           "Portes d'entrée en bois massif ou placage, dont les portes pivot",
-          "Portes intérieures classiques ou invisibles, affleurantes au mur",
+          "Portes intérieures classiques ou invisibles, à fleur du chambranle",
           "Placards et dressings pleine hauteur, avec éclairage intégré",
           "Cuisines sur mesure : façades bois, îlots, plans de travail",
           "Habillages muraux et plafonds en bois",
@@ -111,12 +120,12 @@ export const SEO_PAGES: SeoPage[] = [
     navLabel: "Menuiserie bois Casablanca",
     title: "Menuiserie Bois sur Mesure à Casablanca | Hismar depuis 1968",
     description:
-      "Menuiserie bois sur mesure à Casablanca depuis 1968 : portes, placards, dressings, cuisines, habillages et plafonds pour villas neuves. Atelier de 1 000 m², bois E1, plans 3D offerts.",
+      "Menuiserie bois sur mesure à Casablanca depuis 1968 : portes, placards, dressings, cuisines, habillages et plafonds pour villas neuves. Atelier de 1 000 m², bois E1, prise de mesures et pose.",
     eyebrow: "MENUISERIE BOIS · CASABLANCA",
     h1: "Menuiserie bois sur mesure à Casablanca",
     intro: [
       "Hismar Menuiserie conçoit, fabrique et pose la menuiserie bois des villas depuis 1968. Portes, placards, dressings, cuisines, habillages muraux et plafonds : tout est dessiné pour votre maison et produit dans notre atelier de Casablanca.",
-      "Nous accompagnons surtout les propriétaires de villas nouvellement construites, avec une approche clé en main : un seul interlocuteur, des plans validés avant fabrication, et une pose réalisée par nos équipes.",
+      "Nous accompagnons surtout les propriétaires de villas nouvellement construites, avec un seul interlocuteur, des dimensions et des finitions validées avant fabrication, et une pose réalisée par nos équipes.",
     ],
     image: { src: "/uploads/cover-hero.jpg", alt: "Intérieur de villa en menuiserie bois sur mesure Hismar" },
     sections: [
@@ -147,7 +156,7 @@ export const SEO_PAGES: SeoPage[] = [
         bullets: [
           "Premier contact par formulaire ou WhatsApp, réponse sous 48 h",
           "Visite et prise de mesures sur votre chantier",
-          "Plans 2D et 3D offerts, puis devis détaillé",
+          "Validation des dimensions et des finitions, puis devis détaillé",
           "Fabrication dans notre atelier de Casablanca",
           "Livraison et pose par nos équipes",
         ],
@@ -161,39 +170,39 @@ export const SEO_PAGES: SeoPage[] = [
     ],
     faq: [FAQ_CLE_EN_MAIN, FAQ_PLANS, FAQ_MATERIAUX, FAQ_DELAIS, FAQ_ZONES, FAQ_DEVIS],
     galleryKeywords: [],
-    related: ["portes-invisibles", "portes-pivot", "dressings", "habillage-mural", "plafonds-bois", "/cuisines", ...CTA_ZONE_LINKS],
+    related: ["portes-invisibles", "portes-pivot", "dressings", "cuisines", "plafonds-bois", ...CTA_ZONE_LINKS],
   },
 
   // ═══════════ THÈMES ═══════════
   {
     slug: "portes-invisibles",
+    quoteProduct: "Portes",
     kind: "theme",
     navLabel: "Portes invisibles",
     title: "Portes Invisibles sur Mesure à Casablanca | Hismar Menuiserie",
     description:
-      "Portes invisibles sur mesure à Casablanca : portes affleurantes intégrées au mur ou à l'habillage bois, sans chambranle ni poignée visible. Fabrication Hismar depuis 1968.",
+      "Portes invisibles en bois sur mesure à Casablanca : vantail à fleur du chambranle, paumelles invisibles et option isolation.",
     eyebrow: "PORTES INVISIBLES · SUR MESURE",
     h1: "Portes invisibles sur mesure",
     intro: [
-      "Une porte invisible s'intègre dans le mur au point de disparaître : pas de chambranle apparent, pas de poignée visible, un joint réduit au minimum. Fermée, on ne voit qu'un mur continu ; ouverte, c'est tout un espace qui se révèle.",
-      "Chez Hismar, nous fabriquons ces portes sur mesure, en finition bois ou à peindre, et nous les intégrons souvent dans un habillage mural pour un effet de « mur qui s'ouvre ».",
+      "Fermée, la porte invisible présente un vantail et un chambranle en bois dans le même plan. Les paumelles sont encastrées et la serrure magnétique est au choix du client.",
+      "Nous fabriquons ces portes sur mesure dans notre atelier à Casablanca. Les vantaux sont pressés sur notre presse hydraulique italienne ORMA.",
     ],
     image: { src: "/uploads/pi-hero.jpg", alt: "Mur en bois avec portes invisibles affleurantes Hismar" },
     sections: [
       {
         h2: "Pourquoi choisir une porte invisible ?",
         bullets: [
-          "Des murs continus et épurés, sans cadre qui coupe la perspective",
-          "Une intégration parfaite dans un habillage bois du sol au plafond",
+          "Vantail à fleur du chambranle lorsque la porte est fermée",
+          "Intégration possible dans un habillage mural en bois",
           "Idéale pour dissimuler un dressing, une buanderie, un bureau ou des toilettes",
-          "Finitions au choix : placage noyer ou chêne, laque, ou prête à peindre comme le mur",
+          "Finitions selon le modèle : bois massif, placage naturel ou laque",
         ],
       },
       {
-        h2: "La précision fait toute la différence",
+        h2: "Option isolation",
         paras: [
-          "L'effet n'existe que si la porte est parfaitement alignée avec le mur et si les joints sont réguliers. C'est pourquoi chaque porte est fabriquée aux dimensions exactes de l'ouverture, avec des charnières invisibles et une quincaillerie européenne adaptée au poids du vantail.",
-          "Dans une villa neuve, le bâti doit être prévu avant les finitions des murs. Plus nous intervenons tôt dans votre chantier, plus le résultat est net.",
+          "Laine de verre à l’intérieur du vantail et calfeutrement à la mousse polyuréthane entre le cadre et le faux-cadre.",
         ],
       },
     ],
@@ -204,43 +213,43 @@ export const SEO_PAGES: SeoPage[] = [
       },
       {
         q: "À quel moment du chantier faut-il prévoir une porte invisible ?",
-        a: "Idéalement avant les finitions des murs (enduits et peinture), car le bâti s'intègre dans la cloison. Contactez-nous dès la phase de second œuvre pour que nous puissions l'anticiper.",
+        a: "Idéalement avant les finitions des murs, pour prévoir les dimensions de l’ouverture et l’alignement du chambranle.",
       },
-      FAQ_PLANS,
       FAQ_MATERIAUX,
       FAQ_DEVIS,
     ],
     galleryKeywords: ["invisible"],
-    related: ["habillage-mural", "portes-pivot", "/portes-interieures", "dressings", "menuiserie-bois-casablanca"],
+    related: ["cuisines", "portes-pivot", "/portes-interieures", "dressings", "menuiserie-bois-casablanca"],
   },
   {
     slug: "portes-pivot",
+    quoteProduct: "Portes",
     kind: "theme",
     navLabel: "Portes pivot",
     title: "Porte Pivot en Bois sur Mesure à Casablanca | Hismar Menuiserie",
     description:
-      "Portes pivot en bois sur mesure à Casablanca : grandes portes d'entrée en noyer ou chêne, pivot décalé, fabrication et pose par Hismar depuis 1968.",
+      "Portes d’entrée pivotantes sur mesure à Casablanca, avec encadrement en fer intégré au vantail et finitions au choix sur les deux faces.",
     eyebrow: "PORTES PIVOT · BOIS SUR MESURE",
     h1: "Porte pivot en bois sur mesure",
     intro: [
-      "La porte pivot tourne sur un axe placé dans le sol et le plafond, et non sur des charnières latérales. Elle permet des dimensions monumentales et donne à l'entrée d'une villa un véritable geste architectural.",
-      "Hismar fabrique des portes pivot sur mesure, souvent en noyer foncé ou en chêne, dimensionnées pour votre ouverture et posées par nos équipes.",
+      "La porte d’entrée pivotante tourne sur un axe décalé. Une version pleine hauteur est possible selon la configuration de l’entrée.",
+      "Nous fabriquons nos portes pivotantes sur mesure à Casablanca. Le vantail intègre un encadrement en fer et passe sous notre presse hydraulique italienne ORMA.",
     ],
     image: { src: "/uploads/pe-hero.jpg", alt: "Grande porte pivot en bois ouverte sur une villa" },
     sections: [
       {
-        h2: "Une entrée qui marque",
+        h2: "Finitions et quincaillerie",
         bullets: [
-          "Grandes hauteurs et grandes largeurs, impossibles avec des charnières classiques",
-          "Ouverture fluide grâce au pivot décalé, même pour un vantail lourd",
-          "Placages et bois naturels : noyer, chêne, finitions huilées ou vernies",
-          "Utilisable en porte d'entrée comme en séparation intérieure",
+          "Face extérieure : bois massif avec vernis marin italien, HPL compact extérieur ou composite",
+          "Face intérieure : bois massif ou placage naturel",
+          "Pivots d’une capacité de 600 kg ou 1 tonne, selon les dimensions et le poids du vantail",
+          "Serrure de sécurité à 3 points au choix du client",
         ],
       },
       {
         h2: "Conçue pour votre ouverture",
         paras: [
-          "Une porte pivot se dessine avec la maison : dimensions de la baie, position de l'axe, sens d'ouverture, seuil et finition du sol. Nous prenons ces mesures sur place et vous présentons des plans avant toute fabrication.",
+          "Une porte pivot se dessine avec la maison : dimensions de la baie, position de l'axe, sens d'ouverture, seuil et finition du sol. Nous prenons les mesures sur place et validons ces détails avec vous avant la fabrication.",
           "Le mécanisme pivot et la quincaillerie sont choisis en fonction du poids et de la taille du vantail, pour une ouverture régulière dans le temps.",
         ],
       },
@@ -254,15 +263,15 @@ export const SEO_PAGES: SeoPage[] = [
         q: "Une porte pivot peut-elle servir de porte d'entrée ?",
         a: "Oui, c'est son usage le plus courant dans les villas. Nous la dimensionnons pour votre baie et choisissons un mécanisme adapté à son poids.",
       },
-      FAQ_PLANS,
       FAQ_DELAIS,
       FAQ_DEVIS,
     ],
     galleryKeywords: ["pivot", "entrée", "entree"],
-    related: ["/portes-entree", "portes-invisibles", "habillage-mural", "menuiserie-bois-casablanca"],
+    related: ["/portes-entree", "portes-invisibles", "cuisines", "menuiserie-bois-casablanca"],
   },
   {
     slug: "dressings",
+    quoteProduct: "Placards",
     kind: "theme",
     navLabel: "Dressings sur mesure",
     title: "Dressing sur Mesure à Casablanca | Hismar Menuiserie",
@@ -282,13 +291,13 @@ export const SEO_PAGES: SeoPage[] = [
           "Dressing walk-in : une pièce dédiée, avec îlot central si l'espace le permet",
           "Placard dressing pleine hauteur dans une chambre",
           "Dressing ouvert, sans portes, pour une chambre parentale",
-          "Portes vitrées, battantes ou coulissantes, et éclairage LED intégré",
+          "Portes vitrées à cadre aluminium fabriquées dans notre atelier, et éclairage LED sur demande",
         ],
       },
       {
         h2: "Un intérieur pensé pour durer",
         paras: [
-          "L'aménagement intérieur est dessiné avec vous sur les plans 3D : hauteur des penderies, nombre de tiroirs, emplacement des étagères. Les tiroirs et portes reçoivent une quincaillerie européenne (Blum, Hettich) pour une fermeture douce et un usage quotidien sans réglage.",
+          "L'aménagement intérieur est dessiné avec vous sur les plans 3D : hauteur des penderies, nombre de tiroirs, emplacement des étagères. La quincaillerie Blum est garantie 20 ans.",
         ],
       },
     ],
@@ -306,55 +315,77 @@ export const SEO_PAGES: SeoPage[] = [
       FAQ_DEVIS,
     ],
     galleryKeywords: ["dressing", "placard"],
-    related: ["/placards", "portes-invisibles", "habillage-mural", "menuiserie-bois-casablanca"],
+    related: ["/placards", "portes-invisibles", "cuisines", "menuiserie-bois-casablanca"],
   },
   {
-    slug: "habillage-mural",
+    slug: "cuisines",
     kind: "theme",
-    navLabel: "Habillage mural bois",
-    title: "Habillage Mural en Bois sur Mesure à Casablanca | Hismar",
+    navLabel: "Cuisines",
+    title: "Cuisines sur mesure à Casablanca | Hismar Menuiserie",
     description:
-      "Habillage mural en bois à Casablanca : panneaux du sol au plafond, tasseaux, claustras, murs TV et portes invisibles intégrées. Fabrication sur mesure Hismar depuis 1968.",
-    eyebrow: "HABILLAGE MURAL · BOIS",
-    h1: "Habillage mural en bois sur mesure",
+      "Cuisines sur mesure à Casablanca. Caissons au choix, façades fabriquées en atelier, cinq matériaux de plans de travail et quincaillerie Blum garantie 20 ans.",
+    eyebrow: "CUISINES · SUR MESURE",
+    h1: "Cuisine sur mesure à Casablanca",
     intro: [
-      "Un habillage mural en bois apporte chaleur et caractère à une pièce : panneaux pleins, tasseaux verticaux, claustras ajourés, du sol au plafond ou sur un pan de mur.",
-      "Hismar fabrique ces habillages sur mesure et peut y intégrer des portes invisibles, des niches, un meuble TV ou un éclairage, pour un mur qui fonctionne autant qu'il décore.",
+      "Nous concevons, fabriquons et posons votre cuisine sur mesure. Vous choisissez les caissons, les façades et le plan de travail avec notre équipe.",
+      "Les plans 2D et 3D sont offerts pour vous permettre de valider l’aménagement et les finitions avant fabrication dans notre atelier de Casablanca.",
     ],
-    image: { src: "/uploads/p2-photo.jpg", alt: "Séjour de villa avec habillage mural en bois et meuble intégré" },
+    image: { src: "/uploads/cu-hero.jpg", alt: "Cuisine contemporaine avec îlot" },
     sections: [
       {
-        h2: "Ce que nous réalisons",
-        bullets: [
-          "Panneaux bois pleins du sol au plafond",
-          "Tasseaux et lames verticales",
-          "Claustras pour séparer un espace sans le fermer",
-          "Murs TV avec rangements et niches intégrés",
-          "Habillages avec portes invisibles affleurantes",
+        h2: "Caissons, socles et chants",
+        paras: [
+          "Le matériau des caissons est au choix du client. Le bois latté fait partie des options proposées.",
+          "Nous utilisons un socle en bois de sapin non traité. Les chants PVC des panneaux MDF sont collés à 190 °C sur notre plaqueuse automatique SCM.",
+        ],
+        images: [{ src: "/uploads/cu-panneau.jpg", label: "Détail des panneaux" }],
+      },
+      {
+        h2: "Cinq types de façades",
+        paras: [
+          "Nous fabriquons les portes vitrées à cadre aluminium dans notre atelier, notamment pour les vitrines et les meubles hauts. Les panneaux décoratifs se déclinent, selon les références, en brillant, haut brillant ou extra-mat. Les références présentées incluent Egger, Alvic et Finsa.",
+        ],
+        images: [
+          { src: "/uploads/cu-fac-1.jpg", label: "MDF mélaminé" },
+          { src: "/uploads/cu-fac-2.jpg", label: "HDF laqué" },
+          { src: "/uploads/cu-fac-3.jpg", label: "Verre et cadre aluminium" },
+          { src: "/uploads/cu-fac-4.jpg", label: "Placage naturel" },
+          { src: "/uploads/cu-fac-5.jpg", label: "Rotin" },
         ],
       },
       {
-        h2: "Un ensemble cohérent avec vos portes et placards",
-        paras: [
-          "Comme nous fabriquons aussi les portes et les placards, l'habillage peut reprendre exactement la même essence et la même finition. Les lignes se prolongent d'un élément à l'autre, sans rupture.",
+        h2: "Cinq matériaux de plan de travail",
+        images: [
+          { src: "/uploads/cu-pt-1.jpg", label: "Dekton" },
+          { src: "/uploads/cu-pt-2.jpg", label: "Céramique" },
+          { src: "/uploads/cu-pt-3.jpg", label: "Quartz" },
+          { src: "/uploads/cu-pt-4.jpg", label: "Granit" },
+          { src: "/uploads/cu-pt-5.jpg", label: "Stratifié compact" },
         ],
+      },
+      {
+        h2: "Quincaillerie Blum",
+        paras: [
+          "Charnières, tiroirs et coulisses selon l’aménagement choisi. La quincaillerie Blum est garantie 20 ans.",
+        ],
+        images: [{ src: "/uploads/cu-blum.jpg", label: "Détail de quincaillerie Blum" }],
       },
     ],
     faq: [
       {
-        q: "Peut-on cacher une porte dans un habillage mural ?",
-        a: "Oui. Nous intégrons des portes invisibles dans l'habillage : fermées, elles se confondent avec le mur.",
+        q: "Puis-je choisir le matériau des caissons et du plan de travail ?",
+        a: "Oui. Vous choisissez le matériau des caissons et du plan de travail. Le bois latté fait partie des options pour les caissons.",
       },
       {
-        q: "Quels bois proposez-vous pour un habillage mural ?",
-        a: "Principalement des placages noyer et chêne sur panneaux européens certifiés E1, en finition huilée, vernie ou teintée.",
+        q: "Les plans 2D et 3D sont-ils inclus pour la cuisine ?",
+        a: "Oui. Ils sont offerts et vous permettent de valider l’aménagement de la cuisine avant fabrication.",
       },
-      FAQ_PLANS,
       FAQ_DELAIS,
       FAQ_DEVIS,
     ],
-    galleryKeywords: ["habillage", "claustra", "bardage", "mural", "boiserie"],
-    related: ["portes-invisibles", "plafonds-bois", "dressings", "menuiserie-bois-casablanca"],
+    galleryKeywords: ["cuisine", "kitchen"],
+    quoteProduct: "Cuisines",
+    related: ["/placards", "dressings", "/portes-interieures", "menuiserie-bois-casablanca"],
   },
   {
     slug: "plafonds-bois",
@@ -398,7 +429,7 @@ export const SEO_PAGES: SeoPage[] = [
       FAQ_DEVIS,
     ],
     galleryKeywords: ["plafond"],
-    related: ["habillage-mural", "portes-invisibles", "menuiserie-bois-casablanca"],
+    related: ["cuisines", "portes-invisibles", "menuiserie-bois-casablanca"],
   },
 
   // ═══════════ VILLES ═══════════
@@ -438,7 +469,7 @@ export const SEO_PAGES: SeoPage[] = [
       ],
     },
     logistique:
-      "Nous nous déplaçons à Bouskoura pour la prise de mesures, la livraison et la pose. Les plans 3D vous permettent de valider chaque pièce avant la fabrication.",
+      "Nous nous déplaçons à Bouskoura pour la prise de mesures, la livraison et la pose. Les plans 3D permettent de valider l’aménagement de vos cuisines, placards et dressings avant la fabrication.",
     faqLocale: {
       q: "Intervenez-vous à Bouskoura ?",
       a: "Oui. Bouskoura fait partie de nos zones d'intervention régulières, pour la prise de mesures comme pour la pose.",
@@ -516,7 +547,6 @@ export const EXISTING_PAGES: Record<string, string> = {
   "/portes-entree": "Portes d'entrée",
   "/portes-interieures": "Portes intérieures",
   "/placards": "Placards",
-  "/cuisines": "Cuisines",
 };
 
 export function labelFor(ref: string): string {

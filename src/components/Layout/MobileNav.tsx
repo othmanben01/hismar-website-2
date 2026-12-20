@@ -29,7 +29,7 @@ export const MobileNav: React.FC = () => {
     { href: "/placards", label: "Placards & dressings" },
     { href: "/cuisines", label: "Cuisines" },
     { href: "/#processus", label: "Processus" },
-    { href: "/#contact", label: "Contact" },
+    { href: "#contact", label: "Contact" },
     { href: "https://wa.me/212662177069", label: "WhatsApp", isExternal: true },
   ];
 

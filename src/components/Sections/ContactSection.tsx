@@ -1,9 +1,9 @@
 import React from "react";
 import styles from "@/app/page.module.css";
 import { PageSection, TrackedLink } from "@/components/UI";
-import { ContactForm } from "@/components/Forms";
+import { LeadForm, type QuoteProduct } from "@/app/accueil-v2/LeadForm";
 
-export const ContactSection: React.FC = () => {
+export const ContactSection: React.FC<{ initialProduct?: QuoteProduct }> = ({ initialProduct }) => {
   return (
     <PageSection theme="night" id="contact" label="08 Contact" className={styles.pageHeadNight}>
           <div className={styles.pageHead} style={{ paddingTop: "44px" }}>
@@ -11,15 +11,14 @@ export const ContactSection: React.FC = () => {
             <span className={styles.meta}>08 — Contact &amp; Devis</span>
           </div>
           <div className={styles.contactCenter}>
-            <h2>Concevons ensemble votre projet</h2>
+            <h2>Demander un devis</h2>
             <p className={styles.lede}>
-              Rencontrez nos techniciens dans nos ateliers de Casablanca ou demandez une étude
-              gratuite à partir de vos plans.
+              Décrivez votre projet pour que notre équipe puisse vous recontacter.
             </p>
           </div>
 
           <div className={styles.bodyPad} style={{ marginTop: "48px" }}>
-            <ContactForm />
+            <LeadForm initialProduct={initialProduct} />
           </div>
 
           <div className={styles.contactGrid}>

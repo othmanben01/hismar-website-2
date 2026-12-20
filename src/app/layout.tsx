@@ -14,7 +14,7 @@ const FB_PIXEL_ID = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.hismarmenuiserie.ma"),
   title: "Hismar — Menuiserie Bois Sur Mesure Casablanca",
-  description: "Hismar Menuiserie, Casablanca depuis 1968. Porte intérieure, porte d'entrée, placards, dressings et cuisine sur mesure. Bois certifié européen E1, quincaillerie Blum. Plans 3D gratuits — devis sous 48h.",
+  description: "Hismar Menuiserie, Casablanca depuis 1968. Porte intérieure, porte d'entrée, placards, dressings et cuisine sur mesure. Bois certifié européen E1, quincaillerie Blum. Devis sous 48 h.",
   keywords: "menuiserie bois, porte interieure sur mesure, porte entree sur mesure, placards sur mesure, dressings sur mesure, cuisine sur mesure, menuiserie Casablanca, menuiserie Maroc, bois sur mesure, Hismar Menuiserie",
   robots: "index, follow",
   verification: {

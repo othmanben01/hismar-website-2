@@ -8,19 +8,20 @@ const WHATSAPP_NUMBER = "212662177069";
 
 const CHANTIERS = ["Nouvelle construction", "Rénovation"];
 const BIENS = ["Villa", "Immeuble", "Appartement", "Autre"];
-const PRODUITS = ["Portes", "Placards", "Cuisines"];
+const PRODUITS = ["Portes", "Placards", "Cuisines"] as const;
+export type QuoteProduct = (typeof PRODUITS)[number];
 const VILLES = ["Casablanca", "Dar Bouazza", "Bouskoura", "Mohammedia", "Bouznika", "Rabat", "Marrakech", "Autre ville"];
 const SURFACES = ["Moins de 300 m²", "300 à 600 m²", "Plus de 600 m²"];
 const DELAIS = ["Moins de 3 mois", "3 à 6 mois", "Plus tard"];
 
-type Status = "idle" | "sent";
+type Status = "idle" | "sending" | "sent" | "failed";
 
 function Chips({
   options,
   isOn,
   onPick,
 }: {
-  options: string[];
+  options: readonly string[];
   isOn: (v: string) => boolean;
   onPick: (v: string) => void;
 }) {
@@ -41,15 +42,16 @@ function Chips({
   );
 }
 
-export function LeadForm() {
+export function LeadForm({ initialProduct }: { initialProduct?: QuoteProduct } = {}) {
   const [nom, setNom] = useState("");
   const [tel, setTel] = useState("");
   const [chantier, setChantier] = useState<string | null>(null);
   const [bien, setBien] = useState<string | null>(null);
-  const [produits, setProduits] = useState<string[]>([]);
+  const [produits, setProduits] = useState<string[]>(initialProduct ? [initialProduct] : []);
   const [ville, setVille] = useState("Casablanca");
   const [surface, setSurface] = useState("");
   const [delai, setDelai] = useState<string | null>(null);
+  const [description, setDescription] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
@@ -65,6 +67,7 @@ export function LeadForm() {
       `Ville : ${ville}`,
       surface ? `Surface : ${surface}` : "",
       delai ? `Démarrage : ${delai}` : "",
+      description.trim() ? `Projet : ${description.trim()}` : "",
     ].filter((l, i) => l !== "" || i === 1);
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
   };
@@ -72,8 +75,13 @@ export function LeadForm() {
   const toggleProduit = (p: string) =>
     setProduits((prev) => (prev.includes(p) ? prev.filter((x) => x !== p) : [...prev, p]));
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (status === "sending" || status === "sent") return;
+    if (!nom.trim()) {
+      setError("Merci de renseigner votre nom.");
+      return;
+    }
     if (!chantier || !bien) {
       setError("Merci de choisir le type de chantier et le type de bien.");
       return;
@@ -83,53 +91,47 @@ export function LeadForm() {
       return;
     }
     setError("");
+    setStatus("sending");
 
-    // 1. Envoi de la demande par e-mail (en arrière-plan) — n'empêche jamais WhatsApp
-    fetch("/api/lead", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      keepalive: true,
-      body: JSON.stringify({
-        full_name: nom,
-        phone_number: tel,
-        construction_state: chantier,
-        construction_type: bien,
-        products: produits,
-        city: ville,
-        surface,
-        start_delay: delai ?? "",
-      }),
-    }).catch(() => {});
-
-    // 2. Comme sur l'accueil actuel : conversion + ouverture de WhatsApp avec le message prérempli
-    trackConversion("form_submit", "Lead");
-    window.open(whatsappLink(), "_blank");
+    try {
+      const response = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: nom,
+          phone_number: tel,
+          construction_state: chantier,
+          construction_type: bien,
+          products: produits,
+          city: ville,
+          surface,
+          start_delay: delai ?? "",
+          description,
+        }),
+      });
+      if (!response.ok) {
+        setStatus("failed");
+        return;
+      }
+    } catch {
+      setStatus("failed");
+      return;
+    }
     setStatus("sent");
+    trackConversion("form_submit", "Lead");
   };
 
   if (status === "sent") {
     return (
       <div className={styles.formCard} role="status">
-        <h3 className={styles.formTitle}>Dernière étape : envoyez le message.</h3>
-        <p className={styles.text}>
-          Votre demande est prête dans WhatsApp. Appuyez sur « Envoyer » pour nous la transmettre. WhatsApp ne
-          s&apos;est pas ouvert ? Utilisez le bouton ci-dessous.
-        </p>
-        <a
-          href={whatsappLink()}
-          data-no-ads-track
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.btnPrimary}
-        >
-          Ouvrir WhatsApp
-        </a>
+        <h3 className={styles.formTitle}>Votre demande a été envoyée.</h3>
+        <p className={styles.text}>Notre équipe vous recontactera au numéro indiqué.</p>
       </div>
     );
   }
 
   return (
-    <form className={styles.formCard} onSubmit={handleSubmit} >
+    <form className={styles.formCard} onSubmit={handleSubmit} aria-busy={status === "sending"}>
       <div className={styles.row2}>
         <label className={styles.label}>
           Nom complet *
@@ -208,13 +210,33 @@ export function LeadForm() {
         <Chips options={DELAIS} isOn={(v) => delai === v} onPick={(v) => setDelai(delai === v ? null : v)} />
       </fieldset>
 
+      <label className={styles.label}>
+        Description du projet <span className={styles.light}>(facultatif)</span>
+        <textarea
+          className={styles.input}
+          name="description"
+          placeholder="Dimensions, matériaux ou précisions utiles"
+          maxLength={1200}
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
+      </label>
+
       {error && (
         <p role="alert" className={styles.error}>
           {error}
         </p>
       )}
-      <button type="submit" className={styles.btnPrimary}>
-        Envoyer ma demande via WhatsApp
+      {status === "failed" && (
+        <div role="alert">
+          <p className={styles.error}>La demande n’a pas pu être envoyée. Réessayez ou transmettez-la via WhatsApp.</p>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={styles.btnOutline}>
+            Continuer sur WhatsApp
+          </a>
+        </div>
+      )}
+      <button type="submit" className={styles.btnPrimary} disabled={status === "sending"}>
+        {status === "sending" ? "Envoi en cours…" : "Envoyer ma demande"}
       </button>
       <p className={styles.small}>* obligatoire · Vos informations restent confidentielles.</p>
     </form>

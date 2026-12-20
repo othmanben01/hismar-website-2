@@ -28,18 +28,14 @@ export const PortesEntree2Section: React.FC = () => {
         <FeatureCardWithImage
           imageId="pe-traitement"
           imageLabel="PHOTO — DÉTAIL FINITION / TEXTURE EXTÉRIEURE"
-          title="Triple protection à l’italienne"
-          description="Traitement insecticide, anti-UV and anti-intempéries — fond et vernis italiens
-            appliqués en atelier. La porte conserve sa teinte et sa structure intactes, saison
-            après saison. Fabriquée pour durer une vie."
+          title="Vernis marin italien"
+          description="Les faces extérieures en bois sont finies au vernis marin italien, appliqué dans notre atelier à Casablanca."
         />
         <FeatureCardWithImage
           imageId="pe-acier"
-          imageLabel="PHOTO — ARMATURE ACIER / COUPE TECHNIQUE"
-          title="PROFILE ACIER INTERIEURE"
-          description="Un profilé en acier en L, incrusté avec précision dans l'encadrement en bois
-            rouge. Une armature invisible qui garantit une stabilité absolue contre le
-            gauchissement."
+          imageLabel="PHOTO — ENCADREMENT EN FER / COUPE TECHNIQUE"
+          title="Encadrement en fer dans le vantail"
+          description="Le vantail de la porte pivotante intègre un encadrement en fer."
         />
       </div>
 
@@ -57,18 +53,16 @@ export const PortesEntree2Section: React.FC = () => {
             theme="cream"
             features={[
               {
-                title: "Quincaillerie allemande",
-                description:
-                  "Pivots, paumelles et systèmes de fermeture anti-corrosion, garantie 10 ans fabricant. Mécanismes éprouvés sur des millions de cycles — fiabilité totale sur la durée.",
+                title: "Pivots et serrure",
+                description: null,
                 list: [
-                  "Anti-corrosion — traitement inox ou laiton massif",
-                  "Garantie 10 ans fabricant incluse",
-                  "Certifiée pour les formats pivots grande dimension",
+                  "Pivots de 600 kg ou 1 tonne selon les dimensions et le poids du vantail",
+                  "Serrure de sécurité à 3 points au choix du client",
                 ],
               },
             ]}
           />
-          <PromoCard />
+          <PromoCard highlightLine1="Prise de" highlightLine2="mesures" />
         </div>
       </div>
 

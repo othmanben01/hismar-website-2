@@ -63,17 +63,14 @@ export const Cuisines1Section: React.FC = () => {
               maxWidth: "360px",
             }}
           >
-            Caissons en latte bois, façades premium, plans de travail sur mesure. De la
-            conception 3D à l’installation finale — entièrement fabriqué dans nos ateliers de
-            Casablanca.
+            Cuisines sur mesure conçues et fabriquées dans notre atelier à Casablanca, de la conception 3D à la pose.
           </p>
 
           <CategoryHeroCTAs />
 
           <FeatureHighlight
-            title="Caissons en latte bois"
-            description="Résistance totale aux fuites d’eau. Contrairement au MDF, la latte bois ne
-              gonfle pas — vos caissons restent intacts quelle que soit l’humidité."
+            title="Caissons au choix du client"
+            description="Le matériau des caissons est défini avec vous. Le bois latté fait partie des options proposées."
           />
         </div>
         <ImageSlot
@@ -91,8 +88,8 @@ export const Cuisines1Section: React.FC = () => {
             { id: "cu-pt-1", label: "DEKTON", caption: "DEKTON" },
             { id: "cu-pt-2", label: "CÉRAMIQUE", caption: "CÉRAMIQUE" },
             { id: "cu-pt-3", label: "QUARTZ", caption: "QUARTZ" },
-            { id: "cu-pt-4", label: "GRANITE", caption: "GRANITE" },
-            { id: "cu-pt-5", label: "COMPACT", caption: "COMPACT" },
+            { id: "cu-pt-4", label: "GRANIT", caption: "GRANIT" },
+            { id: "cu-pt-5", label: "STRATIFIÉ COMPACT", caption: "STRATIFIÉ COMPACT" },
           ]}
           height="75px"
           fontSize="8.4px"
@@ -102,12 +99,15 @@ export const Cuisines1Section: React.FC = () => {
 
       <div className={styles.bodyPad} style={{ marginTop: "22px" }}>
         <SectionDivider marginBottom="18px" />
-        <span className="eyebrow">5 Façades au choix</span>
+        <span className="eyebrow">5 façades au choix</span>
+        <p style={{ marginTop: "10px" }}>
+          Les portes vitrées à cadre aluminium sont fabriquées sur mesure dans notre atelier.
+        </p>
         <ImageFeaturesGrid
           images={[
             { id: "cu-fac-1", label: "MDF MÉLAMINÉ", caption: "MDF MÉLAMINÉ" },
             { id: "cu-fac-2", label: "HDF LAQUÉ", caption: "HDF LAQUÉ" },
-            { id: "cu-fac-3", label: "VERRE ALU", caption: "VERRE ALU" },
+            { id: "cu-fac-3", label: "VERRE AVEC CADRE ALUMINIUM", caption: "VERRE ET ALUMINIUM" },
             { id: "cu-fac-4", label: "PLACAGE NAT.", caption: "PLACAGE NAT." },
             { id: "cu-fac-5", label: "ROTIN", caption: "ROTIN" },
           ]}

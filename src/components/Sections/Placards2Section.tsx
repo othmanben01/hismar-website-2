@@ -64,9 +64,7 @@ export const Placards2Section: React.FC = () => {
           imageId="pl-blum"
           imageLabel="PHOTO — QUINCAILLERIE BLUM / RAIL DRESSING"
           title="Quincaillerie Blum"
-          description="Silencieuse, garantie 20 ans. Glissières, charnières and systèmes de tirage Blum
-            — fiabilité prouvée sur des millions de cycles, fermeture douce sur chaque
-            mouvement."
+          description="Glissières, charnières et systèmes de tirage Blum, avec fermeture douce. Quincaillerie Blum garantie 20 ans."
           imageHeight="240px"
         />
       </div>

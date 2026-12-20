@@ -18,7 +18,7 @@ import { getRealizationsData, getCategoriesData } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "Portes d'Entrée sur Mesure — Hismar Menuiserie Casablanca",
-  description: "Portes d'entrée pivot sol-plafond et classiques sur mesure. Finitions haut de gamme, quincaillerie allemande garantie 10 ans.",
+  description: "Portes d’entrée pivotantes et battantes sur mesure à Casablanca. Pressage ORMA et serrure de sécurité à 3 points au choix.",
 };
 
 export default async function PortesEntreePage() {
@@ -48,7 +48,7 @@ export default async function PortesEntreePage() {
         {/* Process & Contact */}
         <ProcessusSection />
         <CertificationsSection />
-        <ContactSection />
+        <ContactSection initialProduct="Portes" />
       </div>
 
       <FloatingControl />

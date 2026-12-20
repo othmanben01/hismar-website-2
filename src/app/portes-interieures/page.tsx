@@ -18,7 +18,7 @@ import { getRealizationsData, getCategoriesData } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "Portes Intérieures sur Mesure — Hismar Menuiserie Casablanca",
-  description: "Portes d'intérieur sur mesure, invisibles ou affleurantes, hauteur sol-plafond. Harmonisez vos espaces avec nos finitions bois massif et laquages.",
+  description: "Portes intérieures sur mesure à Casablanca. Pour le modèle invisible : vantail à fleur du chambranle, paumelles invisibles et option isolation.",
 };
 
 export default async function PortesInterieuresPage() {
@@ -48,7 +48,7 @@ export default async function PortesInterieuresPage() {
         {/* Process & Contact */}
         <ProcessusSection />
         <CertificationsSection />
-        <ContactSection />
+        <ContactSection initialProduct="Portes" />
       </div>
 
       <FloatingControl />
