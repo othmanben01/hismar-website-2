@@ -202,7 +202,33 @@
 .bullets { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.6; }
 .bullets li::marker { color: var(--gold); }
 .projet { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.projetImg { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--white); border: 1px solid var(--border); }
+.projetImg { position: relative; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: var(--white); border: 1px solid var(--border); }
+.projetTitre { font-size: 15px; line-height: 1.4; color: var(--text); }
+.projetVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--night); }
+.playBtn {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 60px; height: 60px; border-radius: 50%; border: 2px solid #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; padding-left: 3px;
+  background: var(--brown); color: #fff; box-shadow: 0 4px 16px rgba(28, 20, 16, .35);
+}
+.playBtn:hover { background: var(--brown-dark); }
+.playBtn:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
+
+/* ── Réalisations : carrousel (glisser sur mobile, flèches sur ordinateur) ── */
+.carousel { display: flex; flex-direction: column; gap: 12px; }
+.carouselTrack {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; scroll-padding: 0 var(--gutter);
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.carouselTrack::-webkit-scrollbar { display: none; }
+.carouselTrack > * { flex: 0 0 72%; scroll-snap-align: start; }
+.carouselNav { display: none; gap: 8px; justify-content: flex-end; }
+.carouselNav button {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--white);
+  color: var(--night); font-size: 24px; line-height: 1; cursor: pointer;
+}
+.carouselNav button:hover { border-color: var(--brown); color: var(--brown); }
 .faq { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
 .faqItem { border-bottom: 1px solid var(--border); }
 .faqItem summary {
@@ -255,6 +281,8 @@
   }
   .cardImg { aspect-ratio: 4 / 5; }
   .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .carouselTrack > * { flex-basis: calc((100% - 32px) / 2.4); }
+  .carouselNav { display: flex; }
   .statNum { font-size: 52px; }
 
   .row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -275,6 +303,7 @@
   .heroImg { aspect-ratio: 1 / 1; }
   .heroText { gap: 24px; }
   .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .carouselTrack > * { flex-basis: calc((100% - 48px) / 3.4); }
   .devis { flex-direction: row; gap: 56px; padding-top: 88px; padding-bottom: 88px; }
   .devisText { flex: 1 1 340px; min-width: 0; gap: 20px; }
   .devisImg { display: block; }

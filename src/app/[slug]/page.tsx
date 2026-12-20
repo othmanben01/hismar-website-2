@@ -7,6 +7,7 @@ import { SEO_PAGES, SEO_PAGE_BY_SLUG, labelFor, hrefFor, type SeoPage } from "@/
 import { garamond, lato } from "../accueil-v2/fonts";
 import { SiteHeader, SiteFooter, WHATSAPP } from "../accueil-v2/SiteChrome";
 import { LeadForm } from "../accueil-v2/LeadForm";
+import { ProjetsCarousel } from "../accueil-v2/ProjetsCarousel";
 import { DynamicRemarketing } from "@/components/UI";
 import styles from "../accueil-v2/accueil-v2.module.css";
 
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-type Projet = { id: string; title?: string; description?: string; category?: string; image?: string; thumbnail?: string; position?: number };
+type Projet = { id: string; title?: string; description?: string; category?: string; image?: string; thumbnail?: string; videoUrl?: string; video?: string; position?: number };
 const norm = (t = "") => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 async function projetsPour(page: SeoPage): Promise<Projet[]> {
@@ -47,7 +48,7 @@ async function projetsPour(page: SeoPage): Promise<Projet[]> {
     .sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
   if (page.galleryKeywords.length === 0) return list.slice(0, 6);
   const keys = page.galleryKeywords.map(norm);
-  return list.filter((p) => keys.some((k) => norm(`${p.title} ${p.description} ${p.category}`).includes(k))).slice(0, 6);
+  return list.filter((p) => keys.some((k) => norm(`${p.title} ${p.description} ${p.category}`).includes(k))).slice(0, 10);
 }
 
 export default async function SeoPageView({ params }: { params: Promise<{ slug: string }> }) {
@@ -167,22 +168,14 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
             <div className={`${styles.wrap} ${styles.block}`}>
               <p className={styles.eyebrow}>RÉALISATIONS</p>
               <h2 className={styles.h2}>Quelques projets</h2>
-              <div className={styles.grid3}>
-                {projets.map((p) => (
-                  <figure key={p.id} className={styles.projet}>
-                    <div className={styles.projetImg}>
-                      <Image
-                        src={(p.thumbnail || p.image) as string}
-                        alt={p.title || "Réalisation Hismar"}
-                        fill
-                        sizes="(min-width: 701px) 380px, 100vw"
-                        style={{ objectFit: "contain" }}
-                      />
-                    </div>
-                    {p.title && <figcaption className={styles.text}>{p.title}</figcaption>}
-                  </figure>
-                ))}
-              </div>
+              <ProjetsCarousel
+                projets={projets.map((p) => ({
+                  id: p.id,
+                  title: p.title,
+                  image: (p.thumbnail || p.image) as string,
+                  video: p.videoUrl || p.video || undefined,
+                }))}
+              />
               <Link href="/#realisations" className={styles.strong}>Voir toutes nos réalisations →</Link>
             </div>
           </section>
