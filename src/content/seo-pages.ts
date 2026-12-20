@@ -578,6 +578,52 @@ export const SEO_PAGES: SeoPage[] = [
     related: ["placards", "portes-invisibles", "cuisines", "menuiserie-bois-casablanca"],
   },
   {
+    slug: "habillage-mural",
+    kind: "theme",
+    navLabel: "Habillage mural bois",
+    title: "Habillage Mural en Bois sur Mesure à Casablanca | Hismar",
+    description:
+      "Habillage mural en bois à Casablanca : panneaux du sol au plafond, tasseaux, claustras, murs TV et portes invisibles intégrées. Fabrication sur mesure Hismar depuis 1968.",
+    eyebrow: "HABILLAGE MURAL · BOIS",
+    h1: "Habillage mural en bois sur mesure",
+    intro: [
+      "Un habillage mural en bois apporte chaleur et caractère à une pièce : panneaux pleins, tasseaux verticaux, claustras ajourés, du sol au plafond ou sur un pan de mur.",
+      "Hismar fabrique ces habillages sur mesure et peut y intégrer des portes invisibles, des niches, un meuble TV ou un éclairage, pour un mur qui fonctionne autant qu'il décore.",
+    ],
+    image: { src: "/uploads/p2-photo.jpg", alt: "Séjour de villa avec habillage mural en bois et meuble intégré" },
+    sections: [
+      {
+        h2: "Ce que nous réalisons",
+        bullets: [
+          "Panneaux bois pleins du sol au plafond",
+          "Tasseaux et lames verticales",
+          "Claustras pour séparer un espace sans le fermer",
+          "Murs TV avec rangements et niches intégrés",
+          "Habillages avec portes invisibles affleurantes",
+        ],
+      },
+      {
+        h2: "Un ensemble cohérent avec vos portes et placards",
+        paras: [
+          "Comme nous fabriquons aussi les portes et les placards, l'habillage peut reprendre exactement la même essence et la même finition. Les lignes se prolongent d'un élément à l'autre, sans rupture.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Peut-on cacher une porte dans un habillage mural ?",
+        a: "Oui. Nous intégrons des portes invisibles dans l'habillage : fermées, elles se confondent avec le mur.",
+      },
+      {
+        q: "Quels bois proposez-vous pour un habillage mural ?",
+        a: "Principalement des placages noyer et chêne sur panneaux européens certifiés E1, en finition huilée, vernie ou teintée.",
+      },
+      FAQ_DELAIS,
+      FAQ_DEVIS,
+    ],
+    galleryKeywords: ["habillage", "claustra", "bardage", "mural", "boiserie"],
+    related: ["portes-invisibles", "plafonds-bois", "dressings", "menuiserie-bois-casablanca"],
+  },  {
     slug: "plafonds-bois",
     kind: "theme",
     navLabel: "Plafonds en bois",
