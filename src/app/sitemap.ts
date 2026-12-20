@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
     { url: SITE, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE}/realisations`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     ...SEO_PAGES.map((p) => ({
       url: `${SITE}/${p.slug}`,
       lastModified: now,

@@ -176,7 +176,7 @@ export default async function SeoPageView({ params }: { params: Promise<{ slug: 
                   video: p.videoUrl || p.video || undefined,
                 }))}
               />
-              <Link href="/#realisations" className={styles.strong}>Voir toutes nos réalisations →</Link>
+              <Link href="/realisations" className={styles.strong}>Voir toutes nos réalisations →</Link>
             </div>
           </section>
         )}

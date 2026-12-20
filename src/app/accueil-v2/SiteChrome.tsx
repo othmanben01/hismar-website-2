@@ -40,6 +40,7 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Nos savoir-faire" className={styles.footerLinks}>
           <span className={styles.footerTitle}>Savoir-faire</span>
+          <Link href="/realisations">Nos réalisations</Link>
           {themes.map((t) => (
             <Link key={t.href} href={t.href}>{t.label}</Link>
           ))}
