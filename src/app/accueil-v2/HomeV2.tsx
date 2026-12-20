@@ -14,7 +14,7 @@ const LOCAL_BUSINESS = {
   "@type": "HomeAndConstructionBusiness",
   name: "Hismar Menuiserie",
   description:
-    "Menuiserie bois sur mesure à Casablanca depuis 1968 : portes, placards, dressings et cuisines clé en main pour villas neuves.",
+    "Menuiserie bois sur mesure depuis 1968 : portes, placards, dressings et cuisines clé en main pour villas neuves. Fabriqué à Casablanca, posé partout au Maroc.",
   url: "https://www.hismarmenuiserie.ma",
   image: "https://www.hismarmenuiserie.ma/uploads/cover-hero.jpg",
   telephone: "+212662177069",
@@ -85,7 +85,7 @@ export async function HomeV2() {
         <span id="accueil" className={styles.anchor} aria-hidden="true" />
         <div className={`${styles.wrap} ${styles.hero}`}>
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>MENUISERIE BOIS CLÉ EN MAIN · CASABLANCA</p>
+            <p className={styles.eyebrow}>MENUISERIE BOIS CLÉ EN MAIN · DEPUIS 1968</p>
             <h1 className={styles.h1}>1968. Le bois élevé au rang d&apos;art.</h1>
             <p className={styles.lede}>
               Menuiserie bois sur mesure pour votre villa nouvellement construite : nous réalisons portes, placards et cuisines, clé en main.
