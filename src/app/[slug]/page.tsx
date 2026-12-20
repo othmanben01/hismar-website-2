@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       siteName: "Hismar Menuiserie",
       title: page.title,
       description: page.description,
+      url: `/${page.slug}`,
       images: [{ url: page.image.src, alt: page.image.alt }],
     },
   };

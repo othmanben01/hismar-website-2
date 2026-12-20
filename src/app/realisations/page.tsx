@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description:
     "Portes d'entrée, portes intérieures, placards, dressings et cuisines réalisés par Hismar dans des villas à Casablanca et ses environs. Photos et vidéos de nos chantiers.",
   alternates: { canonical: "/realisations" },
-  openGraph: { type: "website", locale: "fr_MA", siteName: "Hismar Menuiserie", images: [{ url: "/uploads/cover-hero.jpg" }] },
+  openGraph: { type: "website", locale: "fr_MA", siteName: "Hismar Menuiserie", url: "/realisations", images: [{ url: "/og-hismar.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Hismar Menuiserie — menuiserie bois sur mesure à Casablanca depuis 1968" }] },
 };
 
 type Projet = { id: string; title?: string; description?: string; category?: string; image?: string; thumbnail?: string; videoUrl?: string; video?: string; position?: number };
