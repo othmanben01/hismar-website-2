@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import styles from "./accueil-v2.module.css";
 
-export type ProjetCarte = { id: string; title?: string; sousTitre?: string; image: string; video?: string };
+export type ProjetCarte = { id: string; title?: string; sousTitre?: string; image: string; video?: string; lien?: string };
 
 // Carte réalisation : photo entière ; pour une vidéo, bouton ▶ et lecture dans la carte.
 export function ProjetCard({ p, sizes }: { p: ProjetCarte; sizes: string }) {
@@ -32,10 +33,15 @@ export function ProjetCard({ p, sizes }: { p: ProjetCarte; sizes: string }) {
           </>
         )}
       </div>
-      {(p.title || p.sousTitre) && (
+      {(p.title || p.sousTitre || p.lien) && (
         <figcaption className={styles.projetLegende}>
           {p.title && <span className={styles.projetTitre}>{p.title}</span>}
           {p.sousTitre && <span className={styles.projetSous}>{p.sousTitre}</span>}
+          {p.lien && (
+            <Link href={p.lien} className={styles.projetLien}>
+              Lire l’article →
+            </Link>
+          )}
         </figcaption>
       )}
     </figure>

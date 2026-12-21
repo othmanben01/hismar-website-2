@@ -32,7 +32,25 @@ export default async function RealisationsPage() {
       image: (p.thumbnail || p.image) as string,
       video: p.videoUrl || p.video || undefined,
       categorie: p.category,
+      lien: undefined as string | undefined,
     }));
+
+  // Article « Dressing Dar Bouazza » : lien « Lire l'article » sur la carte correspondante,
+  // ou carte ajoutée en tête si elle n'existe pas dans la liste.
+  const carteDarBouazza = projets.find((p) => /bouazza/i.test(`${p.title ?? ""} ${p.sousTitre ?? ""}`));
+  if (carteDarBouazza) {
+    carteDarBouazza.lien = DRESSING_DAR_BOUAZZA.href;
+  } else {
+    projets.unshift({
+      id: "dressing-dar-bouazza",
+      title: DRESSING_DAR_BOUAZZA.title,
+      sousTitre: undefined,
+      image: DRESSING_DAR_BOUAZZA.photos[0].src,
+      video: DRESSING_DAR_BOUAZZA.video,
+      categorie: undefined,
+      lien: DRESSING_DAR_BOUAZZA.href,
+    });
+  }
   // uniquement les catégories qui ont des projets (sans « Uncategorized »)
   const categories = ((Array.isArray(rawCategories) ? rawCategories : []) as Categorie[])
     .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
@@ -56,16 +74,13 @@ export default async function RealisationsPage() {
             <p className={styles.eyebrow}>RÉALISATIONS</p>
             <h1 className={styles.h1}>Nos réalisations</h1>
             <p className={styles.lede}>
-              Portes, placards, dressings et cuisines fabriqués dans notre atelier de Casablanca et posés dans des villas.
+              Portes, placards, dressings et cuisines fabriqués dans notre atelier de Casablanca, et posés dans votre villa, où que vous soyez au Maroc.
             </p>
           </div>
         </section>
 
         <section>
           <div className={`${styles.wrap} ${styles.block}`}>
-            <div className={styles.relatedLinks}>
-              <Link href={DRESSING_DAR_BOUAZZA.href}>{DRESSING_DAR_BOUAZZA.title}</Link>
-            </div>
             {projets.length > 0 ? (
               <RealisationsGrid projets={projets} categories={categories} />
             ) : (
