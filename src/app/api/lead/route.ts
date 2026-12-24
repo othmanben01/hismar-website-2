@@ -16,6 +16,14 @@ const LISTS = {
   start_delay: ["", "Moins de 3 mois", "3 à 6 mois", "Plus tard"],
 };
 
+// Source du lead pour le CRM, d'après la provenance détectée par le site
+function crmSource(source: string): string {
+  if (source === "Google Ads") return "google_ads";
+  if (source === "Meta") return "meta_ads";
+  if (source === "Google (SEO)") return "google";
+  return "website"; // ChatGPT, direct, autres sites… (le détail reste dans « Réf »)
+}
+
 function pick(value: unknown, allowed: string[]): string | null {
   return typeof value === "string" && allowed.includes(value) ? value : null;
 }
@@ -157,7 +165,7 @@ export async function POST(req: NextRequest) {
         first_name,
         last_name: rest.join(" "),
         phone: phone_number,
-        source: "google_ads",
+        source: crmSource(tracking.source),
         business_name: "",
         created_time: new Date().toISOString(),
         construction_state,

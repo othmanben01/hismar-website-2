@@ -5,7 +5,7 @@
 const KEY = "hismar_attribution";
 
 export interface Attribution {
-  source: string; // Google Ads · Meta · Google (SEO) · Direct · nom du site
+  source: string; // Google Ads · Meta · Google (SEO) · ChatGPT · Direct · nom du site
   keyword?: string; // mot-clé Google Ads ({keyword} dans l'adresse)
   matchType?: string; // exact · expression · large
   campaign?: string; // utm_campaign
@@ -28,7 +28,9 @@ function detect(): Attribution {
   const utmMedium = (p.get("utm_medium") || "").toLowerCase();
 
   let source = "Direct";
-  if (p.get("gclid") || p.get("gbraid") || p.get("wbraid") || (utmSource === "google" && /cpc|ppc|paid/.test(utmMedium))) {
+  if (/chatgpt|openai/.test(utmSource) || /(^|\.)(chatgpt\.com|openai\.com)$/.test(refHost)) {
+    source = "ChatGPT";
+  } else if (p.get("gclid") || p.get("gbraid") || p.get("wbraid") || (utmSource === "google" && /cpc|ppc|paid/.test(utmMedium))) {
     source = "Google Ads";
   } else if (p.get("fbclid") || /facebook|^fb$|instagram|^ig$|meta/.test(utmSource) || /facebook\.|instagram\.|fb\.me/.test(refHost)) {
     source = "Meta";
@@ -91,7 +93,7 @@ export function trackingText(a: Attribution | null): string {
 export function whatsappRefLines(): string[] {
   const a = getAttribution();
   if (!a) return [];
-  return ["", `Réf : ${a.source}`, ...(a.keyword ? [`Recherche : ${a.keyword}`] : [])];
+  return ["", `Origine : ${a.source}`, ...(a.keyword ? [`Recherche : ${a.keyword}`] : [])];
 }
 
 /** Données envoyées à /api/lead (e-mail + CRM). */
