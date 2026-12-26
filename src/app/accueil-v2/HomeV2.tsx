@@ -85,8 +85,8 @@ export async function HomeV2() {
         <span id="accueil" className={styles.anchor} aria-hidden="true" />
         <div className={`${styles.wrap} ${styles.hero}`}>
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>MENUISERIE BOIS CLÉ EN MAIN · DEPUIS 1968</p>
-            <h1 className={styles.h1}>1968. Le bois élevé au rang d&apos;art.</h1>
+            <h1 className={styles.eyebrow} style={{ textTransform: "uppercase" }}>Menuiserie bois sur mesure pour villas</h1>
+            <p className={styles.h1}>1968. Le bois élevé au rang d&apos;art.</p>
             <p className={styles.lede}>
               Menuiserie bois sur mesure pour votre villa nouvellement construite : nous réalisons portes, placards et cuisines, clé en main.
               Conçus et fabriqués dans notre atelier de Casablanca, posés partout au Maroc.
